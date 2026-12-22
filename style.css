@@ -1,0 +1,568 @@
+*{box-sizing:border-box} [hidden]{display:none!important} :root{font-family:system-ui,'Segoe UI',Arial,sans-serif;color:#fff;background:#10232d;--gold:#ffce55} body{margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none} button,select{font:inherit} button{cursor:pointer;color:inherit;border:0;touch-action:none;-webkit-tap-highlight-color:transparent} button:focus-visible,select:focus-visible{outline:3px solid #ffda75;outline-offset:3px} #app{width:100vw;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse,#294c49,#091b26)}#arena{width:min(100vw,calc(100dvh * 1.5));height:min(100dvh,calc(100vw / 1.5));position:relative;overflow:hidden;background:#1f705f;box-shadow:0 0 70px #0008}canvas{width:100%;height:100%;display:block}.hud{position:absolute;top:clamp(5px,1.3vw,16px);left:2%;right:2%;display:flex;gap:clamp(4px,1vw,12px);align-items:stretch;pointer-events:none}.chip{background:linear-gradient(145deg,#132d3de8,#0d1b2cdd);border:1px solid #ffffff38;border-radius:12px;padding:5px 13px;box-shadow:0 4px 12px #001b2955;min-width:70px;display:flex;flex-direction:column;justify-content:center}.chip small{font-size:clamp(8px,1.1vw,11px);font-weight:750;letter-spacing:.06em;color:#c7d7d9}.chip b{font-size:clamp(14px,2.5vw,25px);font-variant-numeric:tabular-nums;line-height:1.1}.health{width:clamp(85px,16vw,185px);gap:2px}.health small{display:flex;justify-content:space-between}.meter{height:5px;background:#ffffff28;border-radius:10px;overflow:hidden}.meter i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#43d27a,#b9f36a);transition:width .15s}.meter.nit i{background:linear-gradient(90deg,#26b9fb,#b6fcff)}.time{margin-left:auto}.smallbtn{pointer-events:auto;align-self:center;width:clamp(30px,5vw,48px);height:clamp(30px,5vw,48px);border-radius:13px;background:#132d3de5;border:1px solid #ffffff55;font-weight:850;font-size:18px}.controls{position:absolute;bottom:3%;left:2%;right:2%;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}.controls button{pointer-events:auto;border:1.5px solid #ffffff9e;background:#10283d45;backdrop-filter:blur(2px);box-shadow:inset 0 0 12px #ffffff16,0 3px 10px #0002;text-shadow:0 1px 4px #000;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none}.controls button.active{background:#e6f4ff66;transform:scale(.95)}.steer,.action{display:flex;gap:clamp(6px,1.3vw,15px);align-items:flex-end}.steer button{width:clamp(42px,7.6vw,90px);height:clamp(55px,11.5vh,110px);border-radius:19px;font-size:clamp(17px,3vw,35px)}.action button{width:clamp(38px,6.8vw,76px);height:clamp(38px,6.8vw,76px);border-radius:50%;font-size:clamp(16px,3vw,32px)}.action small{font-size:clamp(7px,1vw,11px);line-height:1}.action .boost{color:#ffdd7e}.action .brake{font-size:clamp(7px,1vw,12px)}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:4%;background:linear-gradient(90deg,#0b2335e8 0%,#0c283ab0 35%,#102c3b16 75%);overflow:auto}.panel{width:min(440px,58%);padding:clamp(12px,2vw,28px);background:linear-gradient(145deg,#102d40f5,#163a46ed);border:1px solid #a9d9db47;border-radius:24px;box-shadow:0 20px 70px #061a2699,inset 0 1px #ffffff33}.eyebrow{font-size:10px;letter-spacing:.23em;font-weight:850;color:#9bdbe0}h1{font-size:clamp(24px,5vw,55px);line-height:.91;letter-spacing:-.065em;margin:9px 0;font-weight:1000;font-style:italic;text-shadow:0 4px #092434}h1 span{color:#ffd35d;display:block}.sub{font-size:clamp(9px,1.2vw,14px);letter-spacing:.15em;font-weight:800;color:#e1e9df;margin:7px 0 15px}.trackcard{display:flex;align-items:center;gap:12px;border:1px solid #ffffff23;background:#ffffff0b;padding:9px;border-radius:12px}.trackicon{width:46px;height:46px;display:grid;place-items:center;background:linear-gradient(145deg,#55b6a2,#226b69);border-radius:10px;font-size:31px;color:#e6fbdd}.trackcard small,.fine{font-size:10px;color:#a9c9d1}.trackcard h2{margin:1px 0;font-size:clamp(13px,2vw,20px)}.trackcard p{font-size:11px;margin:2px 0;color:#c1d6d7}.options{display:flex;gap:9px;margin:11px 0}.options label{display:flex;flex:1;min-width:0;flex-direction:column;font-size:10px;color:#c5d6db;gap:4px}select{min-width:0;background:#0a2638;color:#fff;border:1px solid #ffffff30;border-radius:8px;padding:7px;font-size:12px}.primary{width:100%;padding:12px 6px;border-radius:12px;background:linear-gradient(180deg,#ffe994,#ffbd35);box-shadow:0 4px 0 #b46b1b,0 8px 18px #0005;color:#3c260c;font-weight:950;font-size:clamp(13px,2vw,20px);letter-spacing:.03em}.primary:active{transform:translateY(3px);box-shadow:0 1px #b46b1b}.secondary{display:flex;gap:6px;margin-top:13px;flex-wrap:wrap}.secondary button{flex:1;background:#ffffff10;border:1px solid #ffffff32;border-radius:9px;padding:8px 5px;font-size:11px;font-weight:700}.fine{margin:9px 0 0}.modal{width:min(520px,94%);max-height:95%;overflow:auto}.modal h2{margin:0 0 10px;color:#ffda77}.modal p,.modal li{font-size:13px;line-height:1.45;color:#e1edef}.modal ol{padding-left:22px}.modal table{width:100%;border-collapse:collapse;font-size:13px}.modal td{padding:6px;border-bottom:1px solid #ffffff25}.modal .secondary button{font-size:13px;padding:10px}#dialog{justify-content:center;background:#071622ad;backdrop-filter:blur(3px)}#toast{position:absolute;top:16%;left:50%;transform:translateX(-50%);text-align:center;font-size:clamp(10px,1.7vw,17px);font-weight:800;background:#153345df;border-radius:99px;padding:7px 16px;opacity:0;transition:opacity .2s;white-space:nowrap;pointer-events:none}#toast.show{opacity:1}#countdown{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);font-weight:1000;font-style:italic;font-size:clamp(40px,10vw,100px);color:#ffdb6e;text-shadow:0 5px 0 #8d471d,0 8px 30px #000;pointer-events:none}.hero{animation:arrive .35s ease-out}@keyframes arrive{from{transform:translateX(-15px);opacity:0}to{transform:translateX(0);opacity:1}}@media (orientation:portrait){#arena{width:100vw;height:100dvh;display:flex;align-items:center;background:linear-gradient(#122e3e,#1e5049,#102b3a)}canvas{height:auto;aspect-ratio:1200/800}.overlay{justify-content:center;background:linear-gradient(#0c2637e8,#102b3d73,#0b2335ec);padding:5%}.panel{width:100%;max-width:430px;padding:22px}.hud{top:9%;flex-wrap:wrap}.controls{bottom:12%}.steer button{height:85px;width:49px}.action button{width:42px;height:42px}.action{gap:5px}.chip{padding:5px 7px;min-width:48px}.time{margin-left:0}.hero h1{font-size:50px}#toast{top:25%}}@media (orientation:landscape) and (max-height:500px){.panel{padding:10px 15px;width:min(360px,60%);border-radius:17px}.sub{margin:3px 0 7px}.trackcard{padding:5px}.trackicon{width:33px;height:33px;font-size:23px}.options{margin:6px 0}.primary{padding:8px}.secondary{margin-top:7px}.fine{margin:5px 0 0}.eyebrow{font-size:8px}h1{font-size:34px;margin:5px 0}.modal{width:min(520px,90%)}}
+
+#bulletChip b{color:#ffdc67;white-space:nowrap}#bulletChip.empty b,.controls #fireButton.empty{color:#ff9282}#respawn{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;background:#172b3de8;border:1px solid #ffb46a99;border-radius:20px;padding:12px 30px;box-shadow:0 10px 40px #0008;pointer-events:none;color:#ffda89;text-align:center}#respawn b{font-size:clamp(35px,7vw,72px);line-height:1}#respawn small{font-size:11px;letter-spacing:.16em}#respawn strong{font-size:clamp(11px,2vw,18px)}@media (orientation:landscape) and (max-height:500px){.chip{min-width:44px;padding:4px 7px}.hud{gap:5px}.health{width:90px}.chip b{font-size:15px}}
+
+/* Emerald Deluxe */
+:root{--gold:#ffd76b}#app{background:radial-gradient(ellipse at 50% 45%,#254950,#081822 75%)}#arena{box-shadow:0 0 85px #0009;border-radius:3px}.hud{gap:7px;top:1.3%;left:1.5%;right:1.5%}.chip{background:linear-gradient(155deg,#203b4aee,#101f2aee);border:1px solid #b4d9e04f;border-radius:10px;padding:6px 10px;box-shadow:0 3px 12px #07151a75}.chip small{color:#b9d8db;letter-spacing:.09em}.chip b{font-weight:850}.speed em{font-size:9px;font-style:normal;color:#bed5dd;font-weight:650}.controls{bottom:1.8%;left:1.5%;right:1.5%}.controls button{backdrop-filter:none;background:linear-gradient(145deg,#1e42594d,#0a223b42);border:1.5px solid #e1f4fa90;box-shadow:inset 0 1px 1px #fff4,0 3px 12px #0004}.controls button.active{background:#7ee0e97a}.action button{border-radius:22px}.action .boost{border-color:#ffdc7eaa}.steer button{border-radius:17px}.overlay{background:linear-gradient(90deg,#071923ea,#0a2537ad 40%,#102c3b05 85%)}.panel{background:linear-gradient(145deg,#152d3cee,#0b2634ee);border:1px solid #b3e2df59;box-shadow:0 24px 60px #020b15bb,inset 0 1px #ffffff33}.trackcard{background:linear-gradient(110deg,#3a7d7040,#172b3f55);border-color:#a2d1bc45}.trackicon{background:linear-gradient(145deg,#cbb177,#786043);border:1px solid #ffe9b2;color:#fff1c5}.primary{background:linear-gradient(180deg,#fff1a1,#f9bd42 63%,#eaa32d);border:1px solid #ffe7a2;box-shadow:0 4px 0 #a36b28,0 9px 24px #0005}.secondary button:hover{background:#ffffff20}.eyebrow{color:#d1e9c7}.speed{min-width:72px}.fine{line-height:1.4}@media(orientation:portrait){.hud{top:7%;flex-wrap:wrap;gap:5px}.controls{bottom:11%}.overlay{background:linear-gradient(#071923df,#0a253780,#071923e8)}.speed{min-width:50px}}@media(orientation:landscape) and (max-height:500px){.hud{gap:4px}.chip{padding:4px 6px;min-width:42px}.speed em{font-size:7px}.action button{border-radius:14px}.steer button{height:clamp(38px,14vh,65px)}.controls{bottom:1.5%}.speed{min-width:48px}}
+
+/* Royal V6 */.garage{display:flex;align-items:center;gap:10px;padding:4px 8px;margin:0 0 10px;background:linear-gradient(115deg,#c8eedc14,#0a202d99);border:1px solid #e0edc22e;border-radius:12px}.garage canvas{width:58%;height:auto;max-height:66px;object-fit:contain}.garage label{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px;font-size:10px;color:#c5d6db}.garage select{width:100%}.hero{max-height:100%;overflow:auto}.hero .fine{color:#c0d7d3}.trackicon{background:linear-gradient(145deg,#ead2a0,#88654b)}.controls button{background:#0e25393b}.controls button.active{background:#72e7e894}@media(orientation:landscape) and (max-height:500px){.garage{padding:1px 5px;margin-bottom:5px}.garage canvas{max-height:38px}.garage label{font-size:9px}.garage select{padding:3px}.hero{max-height:96%;overflow:auto}.overlay{padding:2%}.fine{font-size:9px}}
+
+body{touch-action:manipulation}#world{touch-action:none}.overlay,.panel{touch-action:pan-y}.controls button{touch-action:none}@media(orientation:landscape) and (max-height:500px){.hero h1{font-size:clamp(24px,3.4vw,32px);line-height:1.04;letter-spacing:-.06em}.hero h1 span{display:inline}.hero .trackcard h2{font-size:14px}.hero .trackcard p{font-size:10px}.hero .trackcard small{font-size:9px}.hero .sub{font-size:9px}.hero .options label{font-size:9px;gap:2px}.hero .options select{padding:4px;font-size:11px}.hero .secondary button{padding:6px 3px;font-size:10px}.hero .fine{font-size:8px}.hero .primary{padding:7px}.hero .garage{margin-bottom:5px}.hero .garage canvas{max-height:36px}}
+
+/* Supreme V7 */
+#arena{background:linear-gradient(180deg,#8dd5f5 0%,#5cb1d6 14%,#2f7c7a 32%,#1f6d5a 100%)}
+#app{background:radial-gradient(circle at 50% 42%,#2c5762,#07131d 76%)}
+.panel{backdrop-filter:blur(4px)}
+.primary{filter:saturate(1.08)}
+.chip{backdrop-filter:blur(2px)}
+
+/* Ultimate V8 */
+.garage{align-items:stretch;flex-wrap:nowrap}.garageControls{display:flex;flex:1;min-width:0;gap:8px;flex-direction:column;justify-content:center}.garageControls label{display:flex;flex-direction:column;gap:4px;font-size:10px;color:#c5d6db}.garageControls select{width:100%}#arena{background:linear-gradient(180deg,#9ce0fb 0%,#6fc2e7 12%,#2d8488 30%,#1b644f 100%)}.chip,.panel{backdrop-filter:blur(5px)}@media(orientation:portrait){.garage{flex-wrap:wrap}.garage canvas{width:100%;max-width:220px}.garageControls{width:100%}}@media(orientation:landscape) and (max-height:500px){.garage{gap:5px}.garageControls{gap:4px}.garageControls label{font-size:8px}}
+/* V9: touch controls remain clear of most of the track. */
+.controls button{background:#10273d38;box-shadow:0 2px 8px #0003}.chip{backdrop-filter:none}.hero{backdrop-filter:blur(3px)}.garageControls select{font-size:11px}.trackcard h2{line-height:1.1}
+
+/* V10 */ .trackcard{border-color:#e8d8a74d}.trackicon{box-shadow:inset 0 1px #fff6,0 3px 12px #0004}.hero .fine{color:#b7c9d2}.controls button{background:#10273d30}.chip{box-shadow:0 3px 8px #07151a60}.garageControls select{max-width:100%}
+/* Prestige V11 */
+.garageControls{gap:5px}.garageControls label{font-size:10px}.garageControls select{padding:5px}.hero .fine{font-size:10px}.controls button{background:#10283d38}.controls button.active{background:#a9f4f088}.hero{border-color:#d6e4c366}.chip{backdrop-filter:none}.garage canvas{max-height:75px}@media(orientation:landscape) and (max-height:500px){.garageControls{gap:3px;display:grid;grid-template-columns:1fr 1fr}.garageControls label{font-size:8px}.garageControls select{padding:3px}.garage canvas{max-height:40px}.hero .fine{font-size:8px}}
+@media(orientation:landscape) and (max-height:500px){.hero{padding:9px 13px}.hero .garage{flex-direction:column;gap:2px;padding:3px 6px;margin-bottom:5px}.hero .garage canvas{max-height:27px;width:105px;align-self:center}.garageControls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%}.hero .trackcard{padding:5px}.hero .secondary{margin-top:6px}.hero .fine{margin-top:3px}.hero .garageControls label{gap:2px}.hero .garageControls select{font-size:10px;padding:3px 2px}.hero h1{margin:3px 0}.hero .options{margin:5px 0}.hero .trackcard p{font-size:9px}}
+
+.champRow{display:flex;gap:6px;margin-top:8px}.champRow button{flex:1;background:#314c4c;border:1px solid #c9b87b85;border-radius:9px;padding:7px;color:#ffe7a1;font-weight:800;font-size:12px}.vol{display:flex;align-items:center;gap:8px;font-size:10px;color:#c5d6db;margin-top:6px}.vol input{width:105px;accent-color:#ffd76b;touch-action:pan-x}#stageTag{font-size:8px;color:#ffdc89} @media(orientation:landscape) and (max-height:500px){.champRow{margin-top:5px}.champRow button{padding:4px;font-size:10px}.vol{margin-top:3px}.hero .fine{display:none}}
+
+@media(orientation:landscape) and (max-height:500px){.hero .garage canvas{display:none}.hero .garage{padding:3px 5px}.hero .trackcard p{display:none}.hero .trackcard{padding:4px}.hero .trackicon{width:29px;height:29px}.hero .trackcard small{font-size:8px}.hero .options{margin:5px 0}.hero .sub{margin:2px 0 5px}.hero .secondary{margin-top:5px}.hero .vol{margin-top:2px}.hero .vol input{height:14px}.hero .primary{padding:6px}.hero .champRow select{padding:4px;font-size:10px}}
+
+@media(orientation:landscape) and (max-height:500px){.hero{padding:7px 12px}.hero .vol{font-size:9px}.hero .secondary button{padding:4px 3px}}
+
+/* V14 */
+.saveRow{display:flex;gap:6px;margin-top:6px}.saveRow button{flex:1;padding:6px 8px;font-size:11px;font-weight:750;border:1px solid #b4d9e04f;border-radius:8px;background:#163c46;color:#eff9f1}.saveRow #continueChamp{color:#ffe29a}.hero{scrollbar-width:thin}.modal td{font-variant-numeric:tabular-nums}.modal td:first-child{font-weight:650}@media(orientation:landscape) and (max-height:500px){.saveRow{margin-top:3px}.saveRow button{padding:3px 5px;font-size:9px}.hero .fine{display:none}.hero .secondary{margin-top:4px}.hero .sub{margin-bottom:4px}}
+
+@media(orientation:landscape) and (max-height:500px){.hero .saveRow{margin-top:3px}.hero .garage{margin-bottom:3px}.hero .options{margin:3px 0}.hero .trackcard{padding:3px}.hero .secondary{margin-top:3px}.hero .vol{margin-top:2px}.hero .champRow{margin-top:4px}.hero .eyebrow{font-size:7px}.hero{padding-top:7px;padding-bottom:7px}}
+
+/* V15: a viewport-sized arena, aspect-correct map, touch controls attached to screen edges. */
+:root{--touch-size:1;--touch-opacity:.27;--touch-lift:0px;--safe-left:max(12px,env(safe-area-inset-left));--safe-right:max(12px,env(safe-area-inset-right));--safe-top:max(6px,env(safe-area-inset-top));--safe-bottom:max(10px,env(safe-area-inset-bottom))}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}#app{width:100vw;height:100vh;height:100dvh;display:block;overflow:hidden}#arena{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;border-radius:0;background:radial-gradient(ellipse at center,#234c52 5%,#102d3b 70%,#091e2d);box-shadow:none}#world{width:min(100%,150vh);width:min(100%,150dvh);height:auto;max-height:100%;aspect-ratio:3/2;flex:none;object-fit:contain;touch-action:none}.hud{top:var(--safe-top);left:var(--safe-left);right:var(--safe-right);max-width:none;z-index:3;align-items:center}.hud .smallbtn{flex:none}.controls{left:var(--safe-left);right:var(--safe-right);bottom:calc(var(--safe-bottom) + var(--touch-lift));z-index:4;align-items:flex-end;gap:8px}.controls button{background:rgba(9,31,47,var(--touch-opacity));border:1.5px solid #e7f8ff9c;box-shadow:0 3px 12px #0005,inset 0 1px 1px #ffffff24;touch-action:none;-webkit-user-select:none;user-select:none;transition:background .08s,transform .08s}.controls button.active{background:#84d9e0b5;border-color:#f1ffff;transform:scale(.95);color:#fff}.controls small{font-size:10px;line-height:1.15;letter-spacing:.03em;font-weight:800;pointer-events:none}.steer button{font-size:26px;width:calc(66px * var(--touch-size));height:calc(90px * var(--touch-size));border-radius:18px;gap:4px}.action{display:grid;grid-template-columns:repeat(2,auto);gap:8px;align-items:end}.action button{font-size:27px;width:calc(64px * var(--touch-size));height:calc(64px * var(--touch-size));border-radius:17px;gap:3px}.action .brake{font-size:24px}.action #fireButton{border-color:#ffdb90c9;color:#ffdf91}.action [data-key=mine]{color:#ffd3a2}.action .boost{color:#baf4ff}.steer{gap:9px}.overlay{z-index:6;padding:max(10px,env(safe-area-inset-top)) var(--safe-right) max(10px,env(safe-area-inset-bottom)) var(--safe-left);touch-action:pan-y}.hero,.modal{touch-action:pan-y;overscroll-behavior:contain}.mobileTools{display:flex;gap:6px;margin-top:6px}.mobileTools button{flex:1;padding:8px 5px;min-height:34px;background:#244653;border:1px solid #88b8c17a;border-radius:8px;font-weight:750;font-size:12px}.touchPanel{width:min(430px,94%);max-height:100%;overflow:auto;padding:18px;touch-action:pan-y}.touchPanel h2{margin:0 0 6px;color:#ffda77;font-size:20px}.touchPanel p{font-size:12px;color:#d6e6e9;margin:0 0 12px;line-height:1.45}.touchPanel label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700}.touchPanel output{color:#ffda77}.touchPanel input[type=range]{display:block;width:100%;height:26px;margin:3px 0 7px;accent-color:#ffcc60;touch-action:pan-x}.touchPanel .checkSetting{justify-content:flex-start;font-size:12px;font-weight:500}.checkSetting input{width:19px;height:19px;accent-color:#ffcc60}.touchPanel .secondary button{min-height:40px;font-size:13px}.touchPanel .done{background:#ffcc60;color:#2c2414}.overlay#touchSettings{z-index:10;justify-content:center;background:#071623c4}.touch-editing #controls{z-index:7;pointer-events:none}.touch-editing #controls button{pointer-events:none}#fullNotice{position:absolute;z-index:12;top:calc(var(--safe-top) + 49px);left:50%;transform:translateX(-50%);width:min(90%,440px);padding:10px 13px;background:#162b3ef5;border:1px solid #b5d0da5c;border-radius:12px;font-size:12px;line-height:1.4;text-align:center;pointer-events:none}#rotateHint{position:absolute;z-index:2;top:25%;left:50%;transform:translateX(-50%);color:#b9d4df;text-align:center;font-size:12px;white-space:nowrap;pointer-events:none}#countdown,#respawn,#toast{z-index:5}
+@media(orientation:landscape) and (max-height:600px){.hud{gap:4px}.hud .chip{padding:4px 7px;min-width:44px}.hud .health{width:clamp(76px,13vw,125px)}.hud .chip b{font-size:clamp(13px,2.4vw,18px)}.hud .chip small{font-size:9px}.hud .smallbtn{width:36px;height:36px;border-radius:10px}.controls{--touch-lift:calc(var(--touch-lift-pct,0) * 1dvh)}.steer button{width:calc(clamp(48px,8vw,70px) * var(--touch-size));height:calc(clamp(58px,23dvh,92px) * var(--touch-size))}.action button{width:calc(clamp(44px,7.6vw,64px) * var(--touch-size));height:calc(clamp(44px,15dvh,64px) * var(--touch-size))}.steer,.action{gap:7px}.hero{width:min(420px,56%);max-height:100%;padding:10px 13px;overflow:auto}.hero .garageControls select,.hero .options select{font-size:12px;min-height:27px}.hero .secondary button,.hero .saveRow button,.hero .champRow button{min-height:30px;font-size:11px}.hero .primary{min-height:37px}.hero .vol{margin-top:4px}.mobileTools button{min-height:34px;font-size:11px}.touchPanel{padding:12px 18px}.touchPanel p{margin-bottom:5px}.touchPanel input[type=range]{height:24px;margin:1px 0 3px}.touchPanel .secondary{margin-top:6px}}
+@media(orientation:portrait){#world{width:100%;height:auto;max-height:none}.hud{top:var(--safe-top);flex-wrap:wrap;gap:5px}.hud .chip{padding:4px 7px;min-width:42px}.hud .chip b{font-size:15px}.hud .smallbtn{width:34px;height:34px}.hud .health{width:85px}.controls{bottom:calc(var(--safe-bottom) + var(--touch-lift));--touch-lift:calc(var(--touch-lift-pct,0) * 1dvh)}.steer button{width:calc(clamp(40px,12vw,58px) * var(--touch-size));height:calc(clamp(65px,13vh,93px) * var(--touch-size))}.action button{width:calc(clamp(37px,10vw,52px) * var(--touch-size));height:calc(clamp(43px,12vw,56px) * var(--touch-size));font-size:22px}.steer,.action{gap:5px}.controls small{font-size:8px}.overlay{align-items:center;justify-content:center}.hero{width:100%;max-width:430px;max-height:100%}.hero .secondary button,.mobileTools button{min-height:40px}.touchPanel{padding:16px}.touch-editing #controls{z-index:7}}
+@media(orientation:landscape) and (max-width:700px){.hud{gap:3px}.hud .chip{padding:3px 5px}.hud .time{margin-left:0}.hud .smallbtn{width:32px;height:32px}.hud .chip small{font-size:8px}.hud .health{width:72px}.controls small{font-size:9px}}
+@media(pointer:fine) and (min-height:601px){.controls{bottom:calc(var(--safe-bottom) + var(--touch-lift))}.controls button{opacity:.8}.controls button:hover,.controls button.active{opacity:1}}
+.controls small{white-space:nowrap}.touch-editing #menu,.touch-editing #dialog{visibility:hidden}.overlay#touchSettings{background:#07162388}.touch-editing #controls{z-index:8}.touchPanel{box-shadow:0 14px 60px #000a}.touchPanel label{user-select:none}
+@media(orientation:landscape) and (max-height:600px){#menu{justify-content:center;background:linear-gradient(90deg,#071923b5,#0a25376e,#071923a0)}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto auto;column-gap:14px;row-gap:5px;width:min(720px,100%);padding:12px 15px;align-content:center}.hero .eyebrow{grid-area:1/1}.hero h1{grid-area:2/1;font-size:clamp(22px,4vw,33px);margin:0}.hero .sub{grid-area:3/1;margin:0}.hero .trackcard{grid-area:4/1}.hero .options{grid-area:5/1;margin:0;align-self:center}.hero .garage{grid-area:6/1/8/2;margin:0;justify-content:center}.hero .mobileTools{grid-area:1/2/3/3;align-self:center;margin:0}.hero .primary{grid-area:3/2;margin:0}.hero .champRow{grid-area:4/2;margin:0}.hero .saveRow{grid-area:5/2;margin:0}.hero .secondary{grid-area:6/2;margin:0;align-self:center}.hero .vol{grid-area:7/2;margin:0}.hero .garageControls{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .garageControls select,.hero .options select{width:100%;min-height:30px}.hero .mobileTools button{min-height:38px}.hero .secondary button,.hero .saveRow button,.hero .champRow button{min-height:34px}.hero .primary{min-height:38px}.hero .vol input{flex:1;max-width:150px}.hero .trackcard h2{font-size:14px}.hero .options label,.hero .garageControls label{font-size:10px}.hero .fine{display:none}}
+@media(orientation:portrait){.action button{gap:1px}.action small{font-size:8px}.hero .mobileTools{margin-bottom:8px}}
+
+/* V16: full scenic backdrop, independent touch-group offsets. */
+#scenicSides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;aspect-ratio:auto;max-height:none}#world{position:relative;z-index:1}#safeProbe{position:absolute;width:0;height:var(--safe-bottom);pointer-events:none;visibility:hidden}.controls{bottom:var(--safe-bottom)!important;height:0;display:block}.controls .steer,.controls .action{position:absolute;bottom:0}.controls .steer{left:0}.controls .action{right:0}.controls button{background:rgba(9,31,47,var(--touch-opacity));box-shadow:0 2px 6px #0004}.touchPanel{width:min(650px,96%);max-height:100%;overflow:auto}.touchGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}.touchBlock h3{font-size:12px;margin:6px 0 5px;color:#a8d9e3}.touchBlock label{font-size:12px}.touchBlock input[type=range]{height:24px;margin:1px 0 4px}.safePresets{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.safePresets button{background:#274a58;border:1px solid #b3d4db66;border-radius:8px;padding:8px 10px;flex:1;font-size:11px;min-height:34px}.touch-editing #controls{z-index:9}.touch-editing #controls button{pointer-events:none}.touchPanel .secondary{position:sticky;bottom:0;background:#102b39;padding:4px 0;margin-top:6px}.hud{flex-wrap:wrap}.hud .time{margin-left:auto}#touchHud{font-size:18px}
+@media(orientation:portrait){.touchGrid{grid-template-columns:1fr;gap:3px}.touchPanel{max-width:430px}.hud .time{margin-left:0}}
+@media(orientation:landscape) and (max-height:600px){.touchPanel{padding:10px 14px}.touchPanel h2{font-size:18px}.touchPanel p{font-size:11px}.touchBlock h3{margin:3px 0}.touchBlock input[type=range]{height:20px;margin:0 0 2px}.safePresets{margin:4px 0}.safePresets button{min-height:28px;padding:4px 8px}.touchPanel .secondary button{min-height:34px}.hud .smallbtn{width:32px;height:32px}}
+
+.touchHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#132f3e;z-index:1;padding:3px 0 6px}.touchHeading h2{margin:0}.touchHeading button{background:#ffcc60;color:#2c2414;font-weight:850;padding:8px 12px;border-radius:8px;white-space:nowrap;font-size:12px}
+
+/* V21 result dashboard */
+.raceStats21{margin-top:14px;border-top:1px solid #c0dbe344;padding-top:8px}.raceStats21 h3{margin:6px 0 9px;color:#ffdc81;font-size:15px}.statGrid21{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.statGrid21>div{background:#ffffff0b;border:1px solid #bddde126;border-radius:8px;padding:8px 4px;text-align:center}.statGrid21 b{display:block;font-size:clamp(15px,3vw,24px);color:#fff0bf;font-variant-numeric:tabular-nums}.statGrid21 small{display:block;font-size:10px;color:#b9d5dc}.raceStats21 table th{font-size:11px;text-align:left;color:#b4d6e0;padding:6px}.raceStats21 .statNote21{font-size:10px;color:#b2c9cf}.modal{overscroll-behavior:contain}.modal .raceStats21 table td{font-size:12px}
+
+#dialog .modal #dialogButtons{position:sticky;bottom:0;background:#102e3e;padding:6px 0 4px;box-shadow:0 -6px 14px #102e3eaa;z-index:2} @media(max-height:500px){.statGrid21{gap:4px}.statGrid21>div{padding:4px}.raceStats21 table td,.raceStats21 table th{padding:4px}.raceStats21{margin-top:7px}}
+/* V22: controller support, without altering race geometry. */
+#arena.pad-active:not(.touch-editing) #controls{visibility:hidden;pointer-events:none}#arena.pad-active:not(.touch-editing) #controls button{pointer-events:none}#padHud.connected,#padMenu.connected{border-color:#7be1aa;color:#a3f2b9}#padSettings{z-index:30}.padPanel{width:min(620px,96%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:14px 18px}.padPanel p{font-size:12px;margin:6px 0;color:#c4dce5}.padPanel h3{font-size:14px;margin:8px 0}.padConfig{display:grid;grid-template-columns:1fr 1fr;gap:7px 15px}.padConfig label{display:block;font-size:12px}.padConfig input[type=range]{display:block;width:100%;margin:3px 0}.padConfig output{float:right;color:#ffe39c}.padConfig select,.padMapRow select{min-height:32px;width:100%;font-size:12px}.padLive{display:flex;flex-wrap:wrap;gap:6px 16px;padding:7px 9px;background:#ffffff0e;border-radius:7px;font-size:12px;color:#bce8de}.padMapRow{display:grid;grid-template-columns:minmax(75px,1fr) minmax(76px,1fr) auto;gap:7px;align-items:center;margin:4px 0;font-size:12px}.padMapRow button,.padPanel .secondary button{padding:6px 10px;min-height:34px;border:1px solid #a2cbdc55;border-radius:7px;background:#254c5e;color:#fff;font-size:12px}.padChecks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;margin-top:8px}.padChecks label,.padConfig .padCheck{display:flex;align-items:center;gap:6px}.padPanel #padCapture{color:#ffda80;min-height:1em}.padPanel .secondary{position:sticky;bottom:0;background:#102e3e;padding:5px 0}.padPanel .done{background:#ffcc60!important;color:#202b32!important}.pad-focus{outline:3px solid #ffda80!important;outline-offset:2px!important;box-shadow:0 0 0 3px #112d3e!important}.mobileTools{flex-wrap:wrap}.mobileTools button{flex:1 1 30%;min-width:0}#padMenu{white-space:nowrap} @media(max-height:420px) and (orientation:landscape){.hero .mobileTools button{font-size:10px;padding:4px 5px;min-height:32px}.padPanel{padding:7px 14px}.padPanel .touchHeading h2{font-size:17px}.padPanel .padConfig{gap:3px 10px}} @media(max-width:400px) and (orientation:portrait){.padConfig{grid-template-columns:1fr}.padPanel{padding:9px 12px}}
+#padSettings.overlay{justify-content:center;background:#071623d9}#padSettings .padPanel{scroll-padding-top:48px;scroll-padding-bottom:50px}#padSettings .padMapRow{scroll-margin-block:8px}#padSettings .padPanel .secondary{box-shadow:0 -6px 12px #102e3eaa}
+
+.recordFilters23{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.recordFilters23 button{flex:1;min-height:34px;background:#244b5a;color:#e7f6fa;border:1px solid #69939f;border-radius:8px}.recordFilters23 .selected23{background:#ddc28a;color:#1a303b;font-weight:800}.recordGrid23{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.recordGrid23 div{padding:8px;background:#173d4c;border:1px solid #749ca34d;border-radius:8px;display:flex;flex-direction:column}.recordGrid23 small{color:#b9d5db;font-size:10px}.recordGrid23 b{font-size:19px;color:#f5e6bd}.modal table{overflow-wrap:anywhere}.recordGrid23+ p{font-size:11px}
+
+/* V24 local multiplayer */
+#duoHud{position:absolute;z-index:8;top:calc(env(safe-area-inset-top,0px) + 76px);left:50%;transform:translateX(-50%);max-width:95%;padding:5px 12px;border:1px solid #92d7ef90;border-radius:8px;background:#102a3cd9;color:#e2f7ff;font:600 12px system-ui;text-align:center;pointer-events:none}#duoHud[hidden]{display:none}.duo24 #controls{display:none!important}#duoStart{border-color:#86d0e5aa;background:#1d536b;color:#f3fdff}@media(max-height:500px) and (orientation:landscape){#duoHud{top:calc(env(safe-area-inset-top,0px) + 48px);font-size:10px;padding:3px 8px}}
+/* V28 shared language and mixer controls */
+#lang28{display:inline-flex;margin-inline-start:8px;align-items:center;justify-content:center;min-width:60px;min-height:28px;padding:3px 9px;border:1px solid #d7cb8b99;background:#1a394bea;color:#f9dfa0;border-radius:8px;font:700 11px system-ui;letter-spacing:.06em;cursor:pointer}
+#audio28{flex:1 1 30%;white-space:nowrap}.audioMix28{display:grid;gap:12px}.audioMix28 label{display:block;font-size:13px;color:#d8ebec}.audioMix28 output{float:right;color:#ffdd92}.audioMix28 input{width:100%;display:block;margin-top:5px}.audioMix28 p{font-size:12px;color:#bcd5dd}
+@media(max-height:500px) and (orientation:landscape){#lang28{min-height:24px;font-size:10px}.hero .mobileTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.hero .mobileTools button{min-height:26px}}
+
+/* V30: full viewport with a uniform camera transform, automatic desktop controls. */
+#world{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:fill!important}
+#arena.touch-auto-hidden30:not(.touch-editing) #controls{visibility:hidden;pointer-events:none}
+#arena.touch-auto-hidden30:not(.touch-editing) #controls button{pointer-events:none}
+#arena.touch-editing #controls{visibility:visible}
+#touchMode30{max-width:68%;font-size:12px;min-height:32px;margin-bottom:8px}
+@media (orientation:landscape) and (max-height:480px){.action{grid-template-columns:repeat(2,auto);gap:5px}.action button{width:calc(clamp(40px,6vw,50px)*var(--touch-size));height:calc(clamp(40px,12vh,48px)*var(--touch-size))}}
+
+/* Compact mine count remains visible when touch controls are hidden. */
+#bulletChip small{white-space:nowrap;letter-spacing:.02em}#mineHud46{color:#f5cb92;font-weight:700}
+
+/* V54 — one coherent settings hierarchy, compact two-count weapon HUD. */
+#bulletChip{display:flex;flex-direction:row;align-items:center;gap:10px;min-width:0}#bulletChip .weaponStat54{display:flex;flex-direction:column;align-items:flex-start;min-width:27px;gap:2px}#bulletChip .weaponStat54+ .weaponStat54{border-left:1px solid #b6d7e03b;padding-left:10px}#bulletChip #mineHud46{color:#f5cb92;font-weight:800}#bulletChip.empty #bulletHud,#bulletChip.mine-empty54 #mineHud46{color:#ff9282}
+.settings54{position:absolute;inset:0;z-index:40;display:flex;justify-content:flex-end;align-items:flex-start;padding:clamp(60px,10vh,82px) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) 14px;background:#06162146;touch-action:pan-y;overscroll-behavior:contain}
+.settingsPanel54{width:min(400px,100%);max-height:100%;display:flex;flex-direction:column;border:1px solid #69c8e098;border-radius:17px;background:linear-gradient(155deg,#142e3e,#0c202c 68%);box-shadow:0 16px 48px #00121aa8,inset 0 1px 0 #a0eaff24;overflow:hidden;color:#f0f8fa;font-size:13px;touch-action:pan-y}
+.settingsHead54{padding:14px 16px 11px;border-bottom:1px solid #83b5c52c;background:#17374888}.settingsHead54 h2{font-size:21px;margin:0 0 3px;font-weight:800}.settingsHead54 p{font-size:11px;color:#a5c3ce;margin:0}.settingsBody54{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4b8295 transparent;padding:12px;display:grid;gap:8px;touch-action:pan-y}.settingsGroup54{border:1px solid #507f914e;background:#0f2836;border-radius:10px;overflow:hidden}.settingsGroupHead54{width:100%;text-align:left;background:#1a3b4b;display:flex;align-items:center;gap:10px;padding:10px 11px;min-height:48px;border-radius:0;touch-action:pan-y}.settingsIcon54{color:#6bd6e8;font-size:22px;width:25px;text-align:center;flex:none}.settingsWords54{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.settingsWords54 strong{font-size:14px;color:#fff}.settingsWords54 small{font-size:11px;line-height:1.25;color:#adccd7;font-weight:500}.settingsChevron54{font-size:24px;color:#badce7;line-height:1;transition:transform .12s}.settingsGroupHead54[aria-expanded=true] .settingsChevron54{transform:rotate(90deg)}.settingsGroupHead54[aria-expanded=true]{background:linear-gradient(90deg,#235367,#1a3b4b)}.settingsContent54{padding:10px;display:grid;gap:10px;min-width:0}.settingsContent54 button:not(.settingsGroupHead54){border-radius:8px;border:1px solid #5e8c9d66;background:#244657;padding:8px 10px;min-height:34px;font-size:12px;font-weight:700;touch-action:pan-y}.settingsContent54 .accent54,.settingsFoot54 .settingsDone54{background:linear-gradient(#36b5dd,#1487af);color:#fff;border:1px solid #7ed4efb0;box-shadow:inset 0 1px 0 #ffffff40}.settingsFoot54{padding:11px 14px 13px;border-top:1px solid #7fb4c32e;background:#102a38}.settingsDone54{width:100%;border-radius:10px;min-height:40px;font-size:15px;font-weight:850}.settingsMixer54{display:grid;gap:8px}.settingsRange54,.settingsPanel54 .master54{display:block;font-size:12px;color:#d9ecf2;font-weight:600;margin:0}.settingsRange54 output,.master54 output{float:right;color:#f9d48c;font-variant-numeric:tabular-nums}.settingsRange54 input,.settingsPanel54 .master54 input{display:block;width:100%;margin:4px 0 0;accent-color:#4ebfde;touch-action:pan-x;min-height:22px}.settingsActions54{display:flex;flex-wrap:wrap;gap:6px}.settingsActions54 button{flex:1 1 auto}.settingsHint54{font-size:11px;line-height:1.4;color:#aac8d2;margin:0}.settingsSelect54{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}.settingsPanel54 select{min-width:0;max-width:100%;border:1px solid #6b9baa88;border-radius:7px;padding:6px;background:#173647;color:#f3f8fb}.settingsPanel54 .checkSetting{font-size:12px}.settingsSub54{min-width:0;border:1px solid #5e8c9d38;border-radius:8px;overflow:hidden}.settingsContent54 .settingsSubHead54{width:100%;text-align:left;background:#1b3949;border:0;border-radius:0;display:flex;justify-content:space-between}.settingsSubHead54::after{content:'›';color:#b3d5e0}.settingsSubHead54[aria-expanded=true]::after{content:'⌄'}.settingsKeyboard54{padding:8px}.settingsKey54{display:flex;justify-content:space-between;align-items:center;padding:5px 2px;gap:7px;font-size:11px;border-bottom:1px solid #b2cfdb14}.settingsKey54 kbd{color:#ffe4a5;font:600 11px system-ui;text-align:right}.settingsWarning54{margin:0;color:#ffcf79;font-size:12px}.settingsConfirm54{background:#182e3b;border:1px solid #b59d6655;border-radius:7px;padding:8px}.settingsConfirm54 p{margin:0 0 7px;font-size:12px}.settingsConfirm54 button+button{margin-left:5px}
+/* Original controls embedded as subordinate content, never as a separate screen. */
+#settings54 .embedded54.overlay{position:static;inset:auto;display:block;background:none!important;z-index:auto;padding:0;width:100%;max-height:none;overflow:visible;touch-action:pan-y}#settings54 .embedded54 .panel{width:100%;max-width:none;max-height:none;overflow:visible;background:none;border:0;box-shadow:none;padding:8px;margin:0;display:block;backdrop-filter:none;text-align:left;touch-action:pan-y}#settings54 .embedded54 .touchGrid,#settings54 .embedded54 .padConfig{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}#settings54 .embedded54 .touchBlock{padding:5px 0;border:0;background:none}#settings54 .embedded54 h3{font-size:12px;color:#b5dfed;margin:8px 0 4px}#settings54 .embedded54 p{font-size:11px;line-height:1.35;margin:3px 0 7px}#settings54 .embedded54 label{font-size:12px}#settings54 .embedded54 input[type=range]{width:100%;accent-color:#4ebfde;touch-action:pan-x}#settings54 .embedded54 .secondary{position:static;box-shadow:none;background:none;display:flex;gap:6px;flex-wrap:wrap;padding:0;margin-top:8px}#settings54 .embedded54 .padMapRow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto;gap:4px;align-items:center}#settings54 .embedded54 .padMapRow button{font-size:10px;padding:4px}#settings54 .embedded54 .padMapRow select{font-size:10px;padding:4px}#settings54 .embedded54 .padLive{font-size:11px;flex-wrap:wrap}#settings54 .embedded54 .safePresets{flex-wrap:wrap}#settings54 .embedded54 .safePresets button{font-size:10px;padding:5px}#settings54 .embedded54 .padChecks{display:grid;grid-template-columns:1fr;gap:5px}.settings-open54 #hud,.settings-open54 #controls{pointer-events:none}.settings-open54 #hud button,.settings-open54 #controls button{pointer-events:none}.settings-open54 #menu{visibility:hidden}
+@media(max-height:500px) and (orientation:landscape){.settings54{padding:8px max(8px,env(safe-area-inset-right,0px)) 8px 8px}.settingsPanel54{width:min(400px,58vw)}.settingsHead54{padding:8px 12px}.settingsHead54 h2{font-size:17px}.settingsHead54 p{font-size:10px}.settingsBody54{padding:8px;gap:5px}.settingsGroupHead54{min-height:40px;padding:6px 9px}.settingsFoot54{padding:7px 10px}.settingsDone54{min-height:34px}.settingsWords54 strong{font-size:13px}.settingsWords54 small{font-size:10px}#bulletChip{gap:5px}#bulletChip .weaponStat54{min-width:20px}#bulletChip .weaponStat54+.weaponStat54{padding-left:5px}}
+@media(max-width:520px) and (orientation:portrait){.settings54{padding:max(8px,env(safe-area-inset-top,0px)) 8px max(12px,env(safe-area-inset-bottom,0px));justify-content:center;align-items:center}.settingsPanel54{width:100%;max-height:100%}.settingsBody54{padding:9px}#bulletChip{gap:5px}#bulletChip .weaponStat54{min-width:20px}#bulletChip .weaponStat54+.weaponStat54{padding-left:5px}}
+/* Keep expanded accordion sections at natural height: scroll the body, not the groups. */
+.settingsBody54{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}.settingsGroup54{flex:0 0 auto}.settingsHead54,.settingsFoot54{flex:0 0 auto}.settingsPanel54{min-height:0}.settingsContent54 .accent54{background:linear-gradient(#36b5dd,#1487af)}
+/* Main menu has only one circuit selector and one unified settings entry. */
+.hero .garageControls{grid-template-columns:minmax(0,1fr)}.hero .mobileTools{grid-template-columns:minmax(0,1fr)}.hero #touchMenu{width:100%;flex:1}.hero .garageControls select{width:100%}#bulletChip.empty:not(.mine-empty54) #mineHud46{color:#f5cb92}
+
+/* V68 — Velocity Warfare identity. Layout and controls remain intact. */
+#menu{background:linear-gradient(90deg,rgba(7,12,21,.92) 0%,rgba(10,19,30,.66) 34%,rgba(7,13,22,.12) 80%)}
+.hero{background:linear-gradient(145deg,rgba(23,34,49,.97),rgba(9,17,28,.96));border:1px solid #8194ac66;border-top:2px solid #ff8859;border-radius:18px;box-shadow:0 24px 60px #0009,inset 0 1px #ffffff16}
+.hero .eyebrow{display:flex;align-items:center;justify-content:space-between;gap:6px;letter-spacing:.13em;color:#b5c2d4;font-weight:750;font-size:10px;white-space:nowrap}
+.brandEdition{display:flex;align-items:center;gap:7px;min-width:0}.brandEdition i{display:inline-block;width:17px;height:9px;flex:none;transform:skewX(-24deg);background:linear-gradient(90deg,#ff7845 0 27%,transparent 27% 40%,#ff7845 40% 68%,transparent 68% 81%,#ff7845 81%)}
+.hero #lang28{margin-left:auto;background:#1a293c;border:1px solid #8194ac55;color:#e2eaf5;border-radius:5px;letter-spacing:.04em}
+.hero h1.vwWordmark{display:block;line-height:.94;font-size:clamp(33px,4vw,57px);letter-spacing:-.065em;margin:9px 0 0;font-family:'Arial Black','Segoe UI',Arial,sans-serif;font-style:italic;font-weight:950;text-shadow:none;padding:0 .08em .06em 0;overflow:visible}
+.hero .vwWordmark span{display:block;width:max-content;max-width:100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #050a12) drop-shadow(0 4px 4px #0009)}
+.hero .vwVelocity{background-image:linear-gradient(180deg,#f9fcff 0%,#e2e9f2 44%,#9daec3 49%,#a9b9cc 55%,#e5edf6 100%)}
+.hero .vwWarfare{background-image:linear-gradient(180deg,#ffd1a0 0%,#ff9a61 35%,#fa633b 49%,#d83c2d 57%,#ff9060 100%);font-size:.85em;letter-spacing:.095em;margin-top:3px}
+.hero .sub{color:#bbc9da;letter-spacing:.13em;font-size:10px;margin:7px 0 12px;line-height:1.25}
+.hero .trackcard,.hero .garage{background:linear-gradient(135deg,#26384b9c,#0d1a2a);border-color:#8194ac42;border-radius:10px}
+.hero .trackicon{background:linear-gradient(150deg,#465e75,#1d3249);color:#e8f1fc;box-shadow:inset 0 1px #ffffff25}
+.hero select{background:#111e2e;border:1px solid #60789168;color:#eef4fc;border-radius:7px}
+.hero .primary{background:linear-gradient(180deg,#ffad77,#fa713e 55%,#e34e32);color:#190c09;border:1px solid #ffbb8a;box-shadow:0 3px 0 #9b3525,0 8px 18px #0006;border-radius:9px;letter-spacing:.04em;font-weight:900;filter:none}
+.hero .primary:hover{filter:brightness(1.1)}.hero .primary:active{box-shadow:0 1px #9b3525}
+.hero .secondary button,.hero .saveRow button,.hero .champRow button,.hero .mobileTools button{background:linear-gradient(160deg,#293b50,#162437);border:1px solid #849ab34d;color:#e2eaf5;border-radius:7px}.hero #continueChamp,.hero #champStart{color:#ffc49a}
+.hero .vol input{accent-color:#ff8958}.hero .fine{color:#aab9cb}
+@media(orientation:portrait){#menu{background:linear-gradient(180deg,#08101b90,#091321d9)}.hero h1.vwWordmark{font-size:clamp(34px,10vw,53px)}.hero .sub{font-size:10px}}
+@media(orientation:landscape) and (max-height:600px){#menu{background:linear-gradient(90deg,#080f1bd6,#0b16268c,#080f1bb0)}.hero h1.vwWordmark{font-size:clamp(23px,4.1vw,36px);margin:0;line-height:.94}.hero .eyebrow{font-size:8px;letter-spacing:.08em}.hero .sub{margin:0;font-size:9px}.hero .vwWarfare{margin-top:1px}.hero .primary{box-shadow:0 2px 0 #9b3525,0 4px 9px #0005}}
+@media(orientation:landscape) and (max-width:640px){.hero .eyebrow{font-size:7px}.brandEdition{gap:3px}.brandEdition i{width:10px}.hero h1.vwWordmark{font-size:clamp(20px,4.3vw,29px)}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}}
+
+/* V79: compact four-selector race setup; no autopilot or records buttons. */
+.hero .options{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));gap:6px}
+.hero .options label{min-width:0}.hero .options select{width:100%;min-width:0;padding-inline:5px}.hero .pace79 select{border-color:#f28a577d;color:#ffe1cb;background:#202a38;font-variant-numeric:tabular-nums}
+.hero .saveRow[hidden]{display:none!important}.hero .secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(orientation:landscape) and (max-height:600px){.hero .secondary{grid-area:5/2;align-self:stretch}.hero:has(.saveRow:not([hidden])) .secondary{grid-area:6/2}.hero .options{gap:4px}.hero .options select{font-size:11px;padding-inline:3px}}
+@media(orientation:portrait) and (max-width:430px){.hero .options{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}}
+@media(orientation:landscape) and (max-width:640px){.hero .options{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.hero .options select{min-height:24px}.hero .options label{font-size:9px}}
+@media(orientation:landscape) and (max-height:600px){.hero .secondary{align-self:center}.hero .secondary button{min-height:34px}}
+@media(orientation:landscape) and (max-width:640px){.hero{row-gap:3px;padding-block:8px}.hero .trackcard{margin:0}.hero .garage{min-height:0}.hero .secondary button{min-height:34px}}
+
+/* V89: compact weather status shares the clock chip. */
+
+
+/* V126 configurable keyboard: compact, touch-friendly, no fixed widths. */
+.keyboardRows126{display:grid;gap:5px}.keyboardRow126{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:6px 0;border-bottom:1px solid #54788d44}.keyboardRow126 strong{font-size:12px;flex:1 1 105px}.keyboardSlots126,.keyboardSlot126{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.keyboardSlots126{justify-content:flex-end}.keyboardBind126,.keyboardRemove126{min-height:34px;min-width:36px;padding:5px 9px;border:1px solid #80b6cf80;border-radius:6px;background:#19394b;color:#eaf8ff;font-weight:700;font-size:13px;cursor:pointer}.keyboardRemove126{min-width:30px;padding:4px;color:#ffd6c3}.keyboardBind126.capturing126{outline:2px solid #f7cf73;background:#634b22;color:#fff}.keyboardBind126:focus-visible,.keyboardRemove126:focus-visible{outline:2px solid #93e9ff}.keyboardRows126+ .settingsHint54{min-height:1.4em;overflow-wrap:anywhere}.settingsKeyboard54 .settingsActions54{flex-wrap:wrap}
+
+.audioPreview132{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.audioPreview132 button{font-size:.82rem;padding:6px 10px;min-height:32px}
+
+/* V134: accessible audio audition inside the unified settings panel. */
+#settingsContent54-audio details{margin-top:12px;padding:10px;border:1px solid #ffffff24;border-radius:12px;}
+#settingsContent54-audio summary{cursor:pointer;font-weight:700;padding:5px 0;}
+#settingsContent54-audio .audioPreview132{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;margin-top:8px;}
+#settingsContent54-audio .audioPreview132 button{white-space:normal;min-height:38px;font-size:12px;padding:7px;}
+
+/* V150: direct, readable gamepad bindings. */
+#settings54 .settingsMap54{padding:9px;border:1px solid #83b5c54a;border-radius:9px;margin:6px 0 12px;background:#122b3c70}#settings54 .embedded54 .padMapRow{grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(76px,auto);gap:6px;margin:5px 0}#settings54 .embedded54 .padMapRow select,#settings54 .embedded54 .padMapRow button{min-height:34px;font-size:12px;width:100%;min-width:0}#settings54 .embedded54 .padMapRow button.capturing126{background:#306c7a;border-color:#8be1f0}#padCancel150{margin:4px 0 8px;min-height:34px}#padCapture{min-height:1.3em;overflow-wrap:anywhere}#padMenu{white-space:normal}
+@media(max-width:450px){#settings54 .embedded54 .padMapRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#settings54 .embedded54 .padMapRow label{grid-column:1/-1}}
+
+/* V154: real controller input monitor, no extra world rendering. */
+.padMapRow.padSignal154{background:#48c9a322;border-radius:6px;box-shadow:inset 3px 0 #6ee7b7}.padMapRow.padSignal154 label{color:#a9ffe0;font-weight:700}.padConfig #padCurve154{width:100%}
+
+/* V167: expose the steering mode before the button mapping table. */
+.padModeRow167{display:flex;flex-direction:column;gap:6px;margin:10px 0;font-weight:650;color:#d8efe9}.padModeRow167 select{width:100%;min-width:0}.padConfig #padAxisY167{width:100%}
+
+/* V198/V232: compact two-mode driving setup; manual touch uses analog on the left and a three-button triangle on the right. */
+.hero .options .driveMode198{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px 8px;padding:5px 7px;background:#102b3d;border:1px solid #42657c;border-radius:9px;color:#e5f4ff}.driveMode198 select{color:#fff;border-color:#71aec9}.driveMode198 small{grid-column:1/-1;font-size:10px;color:#b8d7e5;line-height:1.15}.manual-drive198 #driveAccel198,.manual-drive198 .action .brake{display:none!important}.manual-drive198 .action{display:grid;grid-template-columns:repeat(2,auto);grid-template-areas:'fire fire' 'mine boost';justify-items:center;align-items:end;gap:calc(8px * var(--touch-size)) calc(10px * var(--touch-size))}.manual-drive198 .action #fireButton{grid-area:fire}.manual-drive198 .action [data-key='mine']{grid-area:mine}.manual-drive198 .action [data-key='boost']{grid-area:boost}.manual-drive198 .action button{width:calc(66px * var(--touch-size));height:calc(66px * var(--touch-size));border-radius:50%;padding:0}.manual-drive198 .action #fireButton{width:calc(72px * var(--touch-size));height:calc(72px * var(--touch-size))}@media(orientation:landscape) and (max-height:500px){.hero .options .driveMode198{padding:2px 4px;gap:2px 5px}.driveMode198 small{font-size:8px}.hero .driveMode198 select{min-height:22px;padding-block:2px}.manual-drive198 .action{gap:calc(6px * var(--touch-size)) calc(8px * var(--touch-size))}}
+
+/* V224 — quieter, task-oriented interface. The existing control IDs and saved preferences remain unchanged. */
+:root{--ammo224:#f4d36b;--mine224:#c4a0ff;--ui224:#182631;--line224:#8295a333;--accent224:#a9c9c2}
+#menu{background:linear-gradient(90deg,#08111bc9,#0b142348 57%,#0b142315);align-items:center;justify-content:flex-start}
+#menu .menu224{display:flex;flex-direction:column;gap:16px;width:min(410px,100%);max-height:100%;padding:20px 22px;margin:0;overflow:auto;align-content:normal;background:#131e29f7;border:1px solid #92a6b447;border-radius:16px;box-shadow:0 12px 38px #0007;backdrop-filter:none;color:#e5edf2;scrollbar-width:thin;scrollbar-color:#4d616e transparent}
+.menu224 .menuHeader224,.menu224 .menuSetup224,.menu224 .menuActions224{display:flex;flex-direction:column;gap:10px;min-width:0;flex-shrink:0}
+#menu .menu224 .eyebrow{font-size:10px;letter-spacing:.08em;color:#9baeb9;margin:0;grid-area:auto}
+#menu .menu224 .brandEdition i{display:none}
+#menu .menu224 #lang28{background:#1e2c37;border:1px solid var(--line224);color:#d0dde4;font-size:11px;padding:5px 9px;min-height:28px;box-shadow:none}
+#menu .menu224 h1.vwWordmark{display:flex;flex-wrap:wrap;gap:0 .22em;align-items:baseline;font-family:system-ui,'Segoe UI',sans-serif;font-size:clamp(24px,3vw,32px);font-style:normal;font-weight:850;letter-spacing:-.055em;line-height:1.15;padding:0;margin:0;grid-area:auto}
+#menu .menu224 .vwWordmark span{display:inline;background:none;filter:none;color:#e6eef2;-webkit-text-fill-color:currentColor;width:auto;letter-spacing:inherit;font-size:1em;margin:0}
+#menu .menu224 .vwWordmark .vwWarfare{color:#a9c9c2}
+#menu .menu224 .sub{font-size:10px;line-height:1.3;letter-spacing:.1em;color:#9dabb5;margin:0;grid-area:auto}
+#menu .menu224 .menuHeader224{gap:5px;padding-bottom:13px;border-bottom:1px solid var(--line224)}
+#menu .menu224 .trackcard,#menu .menu224 .garage{display:flex;align-items:center;gap:8px;min-height:0;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;grid-area:auto}
+#menu .menu224 .trackcard>div{width:100%;min-width:0}
+#menu .menu224 .trackcard p{display:block;color:#9eafb9;line-height:1.3;margin:5px 0 0;font-size:11px}
+#menu .menu224 .garage{justify-content:space-between;flex-direction:row;gap:8px}
+#menu .menu224 .garage label{flex:1;min-width:0}
+#menu .menu224 .garage canvas{display:block;width:45%;height:auto;max-height:64px;align-self:center;object-fit:contain}
+#menu .menu224 label{font-size:11px;color:#aebfc9;display:flex;flex-direction:column;gap:4px;min-width:0;line-height:1.25}
+#menu .menu224 select{width:100%;min-width:0;font-size:13px;min-height:36px;background:#1d2b37;color:#e9f0f4;border:1px solid #8295a34d;border-radius:7px;padding:6px 8px;box-shadow:none;letter-spacing:0}
+#menu .menu224 .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0;grid-area:auto;align-self:stretch}
+#menu .menu224 .options .driveMode198{grid-column:1/-1;display:flex;flex-direction:column;align-items:stretch;gap:4px;background:none;border:0;padding:0;border-radius:0;color:#aebfc9}
+#menu .menu224 .driveMode198 small{font-size:11px;color:#9eafb9;line-height:1.3}
+#menu .menu224 .primary{width:100%;margin:0;min-height:46px;padding:10px 12px;background:#a9c9c2;color:#12272a;border:1px solid #b4d2cb;border-radius:8px;box-shadow:none;font-size:16px;font-weight:800;letter-spacing:.01em;grid-area:auto;filter:none}
+#menu .menu224 .primary:hover{background:#c0d8d1}
+#menu .menu224 .champRow,#menu .menu224 .saveRow{display:flex;gap:8px;margin:0;grid-area:auto}
+#menu .menu224 .champRow select{width:112px;flex:0 0 112px}
+#menu .menu224 .champRow button,#menu .menu224 .saveRow button,#menu .menu224 .menuFooter224 button{min-height:36px;background:#202e3a;border:1px solid var(--line224);border-radius:7px;padding:7px 10px;color:#dce7ec;box-shadow:none;font-size:12px;font-weight:650}
+#menu .menu224 .menuFooter224{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;border-top:1px solid var(--line224)}
+#menu .menu224 .menuFooter224 button{width:100%;background:transparent}
+#menu .menu224 .menuFooter224 button:hover,#menu .menu224 .champRow button:hover{background:#30414d}
+#hud #pause{width:auto;min-width:72px;padding:0 10px;font-size:13px;font-weight:750;white-space:nowrap;letter-spacing:.01em;align-self:center}
+#hud #help,#hud #touchHud,#hud #padHud{display:none!important}
+#bulletChip #bulletHud,#bulletChip #mineHud46{color:var(--ammo224);font-weight:850}
+#bulletChip #mineHud46{color:var(--mine224)}
+#bulletChip .weaponStat54:first-child small{color:var(--ammo224)}
+#bulletChip #mineLabel54{color:var(--mine224)}
+#bulletChip.empty #bulletHud,#bulletChip.mine-empty54 #mineHud46{opacity:.6}
+#bulletChip.empty:not(.mine-empty54) #mineHud46{color:var(--mine224)}
+#controls #bullets{color:var(--ammo224)} #controls #mines{color:var(--mine224)}
+#dialog.raceMenu224{background:#08121ba6;backdrop-filter:none}
+#dialog.raceMenu224 .modal{width:min(330px,94%);padding:20px;background:#15212df5;border:1px solid #879ba84d;border-radius:14px;box-shadow:0 14px 44px #0008}
+#dialog.raceMenu224 h2{color:#e6eef2;font-size:22px;margin:0 0 4px;letter-spacing:-.03em}
+#dialog.raceMenu224 #dialogBody p{color:#aebfc9;margin:0 0 12px}
+#dialog.raceMenu224 #dialogButtons{display:grid;grid-template-columns:1fr;gap:7px;margin:0}
+#dialog.raceMenu224 #dialogButtons button{width:100%;min-height:39px;text-align:left;padding:9px 12px;border:1px solid var(--line224);border-radius:7px;background:#202f3c;color:#e6edf2;box-shadow:none;font-weight:650}
+#dialog.raceMenu224 #dialogButtons button:first-child{background:#a9c9c2;border-color:#b4d2cb;color:#12272a;font-weight:800}
+#dialog.raceMenu224 #dialogButtons button:last-child{background:transparent;color:#aebfc9;margin-top:3px}
+#dialog.raceMenu224 #dialogButtons button:hover{filter:brightness(1.14)}
+@media(orientation:landscape) and (max-height:600px){
+ #menu{justify-content:center;background:#07111b80}
+ #menu .menu224{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto 1fr;column-gap:18px;row-gap:10px;width:min(710px,100%);padding:12px 16px;align-items:start}
+ #menu .menu224 .menuHeader224{grid-column:1/-1;padding-bottom:7px;gap:3px}
+ #menu .menu224 .menuSetup224,#menu .menu224 .menuActions224{gap:7px}
+ #menu .menu224 .menuActions224{align-self:center}
+ #menu .menu224 h1.vwWordmark{font-size:24px}
+ #menu .menu224 select{min-height:30px;padding:4px 6px;font-size:12px}
+ #menu .menu224 .garage canvas{max-height:40px}
+ #menu .menu224 .trackcard p,#menu .menu224 .driveMode198 small{font-size:10px}
+ #menu .menu224 .menuFooter224{padding-top:7px}
+ #hud #pause{min-width:55px;padding:0 6px;font-size:11px}
+ #dialog.raceMenu224 .modal{padding:12px 15px}
+ #dialog.raceMenu224 #dialogButtons button{min-height:32px;padding:6px 10px}
+}
+@media(orientation:portrait){#menu{justify-content:center;background:#07111bc9}#menu .menu224{width:min(410px,100%);padding:17px;gap:12px}#hud #pause{min-width:56px;padding:0 6px;font-size:11px}}
+#bulletChip.empty #bulletHud{color:var(--ammo224)}
+#bulletChip.mine-empty54 #mineHud46{color:var(--mine224)}
+#dialog.raceMenu224 #dialogButtons{position:static;background:none;box-shadow:none;padding:0}
+#settings54 .settingsPanel54{background:#15212d;border-color:#879ba84d;box-shadow:0 14px 44px #0008;color:#e5edf2}
+#settings54 .settingsHead54,#settings54 .settingsFoot54{background:#182631;border-color:var(--line224)}
+#settings54 .settingsGroup54{background:#15212d;border-color:var(--line224)}
+#settings54 .settingsGroupHead54{background:#202f3c}
+#settings54 .settingsGroupHead54[aria-expanded=true]{background:#2c4148}
+#settings54 .settingsIcon54,#settings54 .settingsChevron54{color:var(--accent224)}
+#settings54 .settingsWords54 small,#settings54 .settingsHead54 p{color:#aebfc9}
+#settings54 .settingsContent54 button:not(.settingsGroupHead54){background:#202f3c;border-color:var(--line224)}
+#settings54 .settingsContent54 .accent54,#settings54 .settingsFoot54 .settingsDone54{background:#a9c9c2;color:#12272a;border-color:#b4d2cb;box-shadow:none}
+
+
+/* V225 — Cyber Garage main menu using the approved concept art. */
+:root{--ammo225:#ffc85c;--mine225:#bb8cff;--panel225:#0a1624ee;--line225:#5ad5ff44;--text225:#eaf7ff;--muted225:#9cb6c9;--accent225:#5ad8ff;--accent225b:#b25cff;--start225a:#ffb84a;--start225b:#ff5c2d}
+#menu{align-items:center;justify-content:center;padding:clamp(10px,2vw,24px);background:radial-gradient(circle at 18% 50%,#1a325b55 0,#09131f30 32%,#050a1200 48%),linear-gradient(110deg,#050b13f0 0%,#09111cc8 42%,#08111b70 72%,#06101a35 100%);backdrop-filter:blur(2px)}
+#menu .menu225{width:min(1240px,100%);max-height:100%;padding:clamp(14px,2vw,24px);overflow:auto;border-radius:28px;border:1px solid #6ae0ff4d;background:linear-gradient(135deg,#081423f5 0%,#0d1725ee 42%,#101d30ef 100%);box-shadow:0 24px 80px #000a,inset 0 0 0 1px #b8f1ff12;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.92fr);gap:clamp(16px,2.2vw,26px);align-items:stretch;color:var(--text225)}
+#menu .menu225 .heroVisual225{display:flex;flex-direction:column;gap:10px;min-width:0}
+.heroTop225{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.heroTop225 .brandEdition{display:inline-flex;align-items:center;gap:8px;color:#9fdcff;font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+.heroTop225 .brandEdition i{width:14px;height:14px;border-radius:50%;display:inline-block;background:radial-gradient(circle at 35% 35%,#d5f7ff 0,#65ddff 40%,#4a6eff 100%);box-shadow:0 0 18px #55d8ff77}
+#menu .menu225 #lang28{background:linear-gradient(180deg,#183a53,#122637);border:1px solid #6ae0ff52;color:#e7f8ff;font-size:12px;font-weight:700;min-height:36px;padding:8px 12px;border-radius:12px;box-shadow:inset 0 1px 0 #dff7ff24}
+#menu .menu225 h1.vwWordmark{display:block;margin:0;font-size:clamp(46px,5.9vw,92px);line-height:.88;letter-spacing:-.06em;font-style:italic;font-family:'Arial Black','Segoe UI',system-ui,sans-serif;text-transform:uppercase}
+#menu .menu225 .vwWordmark span{display:block;width:max-content;background:linear-gradient(180deg,#eef7ff 0,#8eb8ff 60%,#5d7fcb 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #09111d) drop-shadow(0 8px 14px #0007)}
+#menu .menu225 .vwWordmark .vwWarfare{margin-top:-0.06em;background:linear-gradient(180deg,#ffd57f 0,#ff8c3f 52%,#f03c1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#menu .menu225 .sub{margin:0;color:#d9f1ff;font-size:clamp(12px,1.3vw,18px);font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.heroStage225{position:relative;flex:1;min-height:clamp(300px,45vh,640px);display:flex;align-items:flex-end;justify-content:center;padding:clamp(14px,2.2vw,28px);border-radius:24px;background:linear-gradient(180deg,#0b1530d8,#10192ad0);border:1px solid #64dfff2c;overflow:hidden;box-shadow:inset 0 0 0 1px #c5f7ff10,inset 0 -80px 100px #08111c7f}
+.heroStage225::before{content:'';position:absolute;inset:-8% -12% auto -10%;height:58%;background:radial-gradient(circle at 46% 52%,#3b8cff38 0,#9a45ff28 24%,#0000 57%)}
+.heroStage225::after{content:'';position:absolute;left:10%;right:10%;bottom:7%;height:18px;border-radius:999px;background:radial-gradient(circle,#5ddfff55 0,#6a70ff22 40%,#0000 78%);filter:blur(12px)}
+.heroArt225{position:relative;z-index:1;display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 14px 26px #0009)}
+.heroGlow225{position:absolute;inset:auto 3% 3% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#9e56ff33 0,#59dfff22 40%,#0000 70%);filter:blur(10px)}
+.heroBadgeRow225{position:absolute;left:clamp(14px,2vw,24px);right:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,20px);z-index:2;display:flex;flex-wrap:wrap;gap:8px}
+.heroBadgeRow225 span{padding:8px 12px;border-radius:999px;background:#09131fbf;border:1px solid #6ae0ff3a;color:#e8f6ff;font-size:12px;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(3px);box-shadow:inset 0 1px 0 #ffffff14}
+.controlPanel225{display:flex;flex-direction:column;gap:14px;min-width:0;padding:clamp(14px,1.6vw,22px);border-radius:24px;background:linear-gradient(180deg,#0f1b2ae8,#0c1623f2);border:1px solid #63dfff66;box-shadow:0 18px 42px #0007,inset 0 0 0 1px #d8fbff12;position:relative;overflow:hidden}
+.controlPanel225::before{content:'';position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,#0000,#65dbff,#0000);opacity:.85}
+.trackcard225{display:flex!important;align-items:center;gap:12px;padding:14px 16px!important;margin:0!important;border-radius:18px!important;border:1px solid #5ad7ff55!important;background:linear-gradient(180deg,#12283d,#101f31)!important;box-shadow:inset 0 1px 0 #dff6ff17,0 0 0 1px #95eeff10;min-height:auto!important}
+.trackcard225 .trackicon{flex:0 0 56px;width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(180deg,#173f58,#122a3d);border:1px solid #6adfff6b;color:#e9f9ff;font-size:30px;box-shadow:inset 0 1px 0 #e9faff22}
+.trackCopy225{min-width:0;display:flex;flex-direction:column;gap:2px}
+.trackCopy225 small{font-size:11px;color:#8bdbff;letter-spacing:.11em;font-weight:800;text-transform:uppercase}
+.trackCopy225 h2{margin:0;font-size:clamp(22px,2.1vw,34px);line-height:1.08;color:#ffffff;letter-spacing:-.03em}
+.trackCopy225 p{margin:0;color:#b9d0df;font-size:13px;line-height:1.4}
+.selectorGrid225{display:flex;flex-direction:column;gap:12px}
+.field225,.selectorOptions225>label,.selectorOptions225 .driveMode198{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:18px;background:linear-gradient(180deg,#102235,#0e1d2e);border:1px solid #4ccfff42;box-shadow:inset 0 1px 0 #e5f9ff0f;min-width:0}
+.field225 label,.selectorOptions225 label{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field225,.selectorOptions225 label,.selectorOptions225 .driveMode198{font-size:12px;font-weight:700;color:#cfe9f8;text-transform:uppercase;letter-spacing:.08em}
+#menu .menu225 select{width:100%;min-width:0;min-height:54px;padding:12px 14px;border-radius:14px;border:1px solid #66dcff57;background:linear-gradient(180deg,#173550,#10283e);color:#f4fbff;box-shadow:inset 0 1px 0 #ffffff12;font-size:clamp(15px,1.25vw,20px);font-weight:700;letter-spacing:-.01em}
+#menu .menu225 select:focus-visible{outline:3px solid #ffd17c;outline-offset:2px}
+.fieldCar225{gap:12px}
+#menu .menu225 #garagePreview{display:block;width:100%;height:116px;border-radius:18px;border:1px solid #55d6ff45;background:linear-gradient(180deg,#0b1522,#0b1522);box-shadow:inset 0 1px 0 #ffffff14}
+.selectorOptions225{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;margin:0!important}
+.selectorOptions225 .driveMode198{grid-column:1/-1;background:linear-gradient(180deg,#11263a,#0d1e2e)!important;border:1px solid #4fcfff55!important;padding:12px 14px!important;border-radius:18px!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:6px 10px!important;align-items:center;color:#dff4ff!important}
+.selectorOptions225 .driveMode198 small{grid-column:1/-1;color:#a7c7dc!important;font-size:12px!important;line-height:1.35}
+.menuActions225{display:flex;flex-direction:column;gap:12px}
+#menu .menu225 .primary{min-height:90px;border-radius:24px;border:1px solid #ffcb74;background:linear-gradient(135deg,var(--start225a),#ffa334 34%,var(--start225b) 100%);box-shadow:0 12px 26px #3b120888,inset 0 1px 0 #fff3cb99,inset 0 -2px 0 #b4351c;font-size:clamp(28px,2.9vw,48px);font-weight:1000;letter-spacing:-.02em;text-transform:uppercase;color:#2d1202;text-shadow:0 1px 0 #ffe5b8;position:relative;overflow:hidden}
+#menu .menu225 .primary::before{content:'▶';position:absolute;left:clamp(18px,2.1vw,28px);top:50%;transform:translateY(-50%);font-size:clamp(28px,2.7vw,42px);opacity:.95}
+#menu .menu225 .primary::after{content:'';position:absolute;inset:0 auto 0 58%;width:38%;background:linear-gradient(120deg,#ffffff00,#ffffff22 40%,#ffffff00 100%);transform:skewX(-18deg)}
+#menu .menu225 .champRow225{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px}
+#menu .menu225 .champRow225 button,#menu .menu225 .quickGrid225 button,#menu .menu225 .saveRow button{min-height:58px;border-radius:16px;border:1px solid #56d8ff55;background:linear-gradient(180deg,#17324c,#11263b);color:#f0f9ff;box-shadow:inset 0 1px 0 #ffffff12;font-size:clamp(15px,1.2vw,20px);font-weight:800;letter-spacing:-.01em}
+#menu .menu225 .champRow225 select{min-height:58px}
+.quickGrid225{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#menu .menu225 .quickGrid225 button{padding:10px 12px}
+#menu .menu225 #padMenu{background:linear-gradient(180deg,#20346d,#16274d)}
+.fine225{margin:0;color:#8ba8bb;font-size:12px;line-height:1.45;text-align:center}
+#hud #pause{background:linear-gradient(180deg,#173550,#10263b);border-color:#63dfff7d;color:#eaf9ff;min-width:86px;padding:0 12px;border-radius:14px;box-shadow:inset 0 1px 0 #e0f7ff1a}
+#hud #fullHud{background:linear-gradient(180deg,#173550,#10263b);border-color:#63dfff7d;color:#eaf9ff;box-shadow:inset 0 1px 0 #e0f7ff1a}
+#bulletChip #bulletHud,#bulletChip .weaponStat54:first-child small,#controls #bullets{color:var(--ammo225)}
+#bulletChip #mineHud46,#bulletChip #mineLabel54,#controls #mines{color:var(--mine225)}
+#bulletChip.empty #bulletHud,#bulletChip.mine-empty54 #mineHud46{opacity:.68}
+@media(max-width:980px){#menu .menu225{grid-template-columns:1fr;max-width:min(760px,100%)}.heroStage225{min-height:280px}.controlPanel225{padding:16px}.selectorOptions225{grid-template-columns:repeat(2,minmax(0,1fr))!important}.selectorOptions225 .driveMode198{grid-column:1/-1}.quickGrid225{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){#menu{padding:max(10px,env(safe-area-inset-top,0px)) 10px max(12px,env(safe-area-inset-bottom,0px))}.heroTop225{align-items:flex-start;flex-wrap:wrap} .heroTop225 .brandEdition{font-size:10px} #menu .menu225 h1.vwWordmark{font-size:clamp(36px,13vw,64px)}.heroStage225{min-height:220px;padding:14px}.heroBadgeRow225{position:static;margin-top:10px}.selectorOptions225{grid-template-columns:1fr!important}.selectorOptions225 .driveMode198{grid-template-columns:1fr!important} .quickGrid225,#menu .menu225 .champRow225{grid-template-columns:1fr!important}#menu .menu225 .primary{min-height:76px;font-size:clamp(24px,8vw,38px)}#menu .menu225 select{min-height:48px;font-size:16px}#menu .menu225 #garagePreview{height:104px}}
+@media(max-width:520px){#menu .menu225{padding:12px;border-radius:20px;gap:12px}.trackcard225{padding:12px!important}.trackcard225 .trackicon{width:48px;height:48px;font-size:26px}.trackCopy225 h2{font-size:24px}.trackCopy225 p{font-size:12px}.heroBadgeRow225 span{font-size:11px;padding:7px 10px}}
+
+/* V226: compact Cyber Garage, same item colors as gameplay. */
+:root{--ammo225:#f4d36b;--mine225:#c4a0ff}
+#menu{padding:clamp(8px,1.8vw,22px);background:radial-gradient(ellipse at 20% 40%,#172c49,#060e19 74%);backdrop-filter:none;touch-action:pan-y}
+#menu .menu225{width:min(1320px,100%);max-width:none;max-height:100%;min-height:0;padding:clamp(10px,1.5vw,20px);grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(10px,1.6vw,22px);border-radius:22px;overflow:auto;touch-action:pan-y;align-items:center;animation:none}
+#menu .heroVisual225{min-width:0;align-self:stretch;justify-content:center;gap:8px}
+#menu .menu225 h1.vwWordmark{font-size:clamp(30px,5.5vw,82px);line-height:.93;max-width:100%}
+#menu .menu225 .vwWordmark span{max-width:100%;letter-spacing:-.065em}
+#menu .menu225 .sub{font-size:clamp(9px,1.05vw,14px);letter-spacing:.13em;line-height:1.35}
+.heroStage225{display:block;min-height:0;flex:none;aspect-ratio:1.42;padding:0;border-radius:16px;background:#0a1524}
+.heroArt225{width:100%;height:100%;object-fit:cover;filter:none;position:absolute;inset:0;object-position:center}
+.heroGlow225,.heroStage225::before,.heroStage225::after{display:none}
+.controlPanel225{padding:clamp(10px,1.3vw,18px);gap:9px;border-radius:18px;overflow:visible}
+.trackcard225{gap:10px;padding:10px!important;border-radius:12px!important;min-width:0}
+.trackcard225 .trackicon{display:none}
+.trackCopy225{flex:1;min-width:0;gap:3px}
+.trackCopy225 h2{font-size:clamp(15px,1.6vw,23px);line-height:1.12;overflow-wrap:anywhere}
+.trackCopy225 small{font-size:10px}.trackCopy225 p{font-size:11px;line-height:1.2}
+#trackPreview226{width:35%;height:auto;aspect-ratio:300/140;flex:none;border-radius:8px;border:1px solid #5ad5ff44}
+#menu .trackSelect226{display:block;font-size:0}
+#menu .menu225 select{min-height:38px;padding:6px 9px;font-size:clamp(12px,1.15vw,16px);font-weight:650;border-radius:8px}
+.selectorGrid225,.menuActions225{gap:8px}.field225,.selectorOptions225>label{padding:8px 10px;gap:4px;border-radius:10px;font-size:11px;letter-spacing:.04em}
+.fieldCar225{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:9px}
+#menu .menu225 #garagePreview{height:auto;aspect-ratio:240/84;max-height:66px;border:0;box-shadow:none;object-fit:contain;background:none}
+.selectorOptions225{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+.selectorOptions225 .driveMode198{padding:8px 10px!important;border-radius:10px!important;gap:4px 7px!important;font-size:11px;letter-spacing:.03em}
+.selectorOptions225 .driveMode198 small{font-size:11px!important}
+#menu .menu225 .primary{min-height:54px;font-size:clamp(19px,2.25vw,32px);border-radius:12px;padding:10px 30px;box-shadow:0 4px 12px #0005,inset 0 1px 0 #fff3cb99}
+#menu .menu225 .primary::before{font-size:18px;left:12px}
+#menu .menu225 .champRow225{grid-template-columns:minmax(0,1fr) minmax(88px,.38fr);gap:7px}
+#menu .menu225 .champRow225 button,#menu .menu225 .quickGrid225 button,#menu .menu225 .saveRow button,#menu .menu225 .champRow225 select{min-height:38px;font-size:clamp(11px,1.1vw,15px);border-radius:9px;padding:6px}
+.quickGrid225{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.fine225{display:none}
+#dialog.raceMenu224 .modal,#settings54 .settingsPanel54{background:linear-gradient(155deg,#14273b,#0c1726);border-color:#53bce14d}
+#dialog.raceMenu224 #dialogButtons button:first-child{background:linear-gradient(135deg,#ffd174,#ff9747);border-color:#ffce7d;color:#251606}
+@media(orientation:landscape) and (max-height:600px){#menu{padding:6px}#menu .menu225{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);padding:8px;gap:9px;border-radius:13px}#menu .menu225 h1.vwWordmark{font-size:clamp(24px,4.7vw,47px)}.heroTop225 .brandEdition{font-size:8px;letter-spacing:.06em}.heroTop225 .brandEdition i{width:8px;height:8px}#menu .menu225 #lang28{min-height:24px;font-size:10px;padding:3px 6px}.controlPanel225{padding:7px;gap:5px}.trackcard225{padding:5px!important;gap:6px}.trackCopy225 h2{font-size:14px}.trackCopy225 small,.trackCopy225 p{font-size:9px}.selectorGrid225,.menuActions225{gap:5px}.field225,.selectorOptions225>label{padding:4px 6px;gap:2px;font-size:9px}.selectorOptions225{gap:4px!important}.selectorOptions225 .driveMode198{padding:4px 6px!important;gap:2px 6px!important;grid-template-columns:auto minmax(0,1fr)!important;font-size:9px}.selectorOptions225 .driveMode198 small{font-size:9px!important}.fieldCar225{gap:4px}#menu .menu225 select{min-height:28px;font-size:12px;padding:3px 5px}#menu .menu225 #garagePreview{max-height:42px}#menu .menu225 .primary{min-height:36px;padding:5px 22px;font-size:18px}#menu .menu225 .primary::before{font-size:13px;left:9px}#menu .menu225 .champRow225{grid-template-columns:minmax(0,1fr) 85px!important;gap:4px}#menu .menu225 .champRow225 button,#menu .menu225 .quickGrid225 button,#menu .menu225 .saveRow button,#menu .menu225 .champRow225 select{min-height:28px;font-size:11px;padding:4px}.quickGrid225{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px}}
+@media(orientation:portrait){#menu{padding:8px;align-items:center}#menu .menu225{grid-template-columns:1fr;max-width:520px;padding:10px;gap:9px}#menu .menu225 h1.vwWordmark{font-size:clamp(26px,9vw,48px);display:flex;flex-wrap:wrap;gap:0 .2em}.heroStage225{aspect-ratio:2.2;max-height:160px}.heroArt225{object-position:center 44%}.heroTop225 .brandEdition{font-size:9px}#menu .menu225 #lang28{min-height:26px;font-size:10px;padding:4px 6px}.controlPanel225{padding:9px;gap:7px}#menu .menu225 .primary{min-height:44px}.selectorOptions225 .driveMode198{grid-template-columns:auto minmax(0,1fr)!important}.quickGrid225{grid-template-columns:repeat(3,minmax(0,1fr))!important}#menu .menu225 .champRow225{grid-template-columns:minmax(0,1fr) 98px!important}}
+/* Remove older menu grid placement rules from the new nested layout. */
+#menu .menu225{grid-template-rows:auto;align-content:start}
+#menu .menu225 .trackcard,#menu .menu225 .options,#menu .menu225 .champRow,#menu .menu225 .saveRow,#menu .menu225 .primary{grid-area:auto;align-self:stretch;width:100%;max-width:none}
+#menu .menu225 .options{width:100%}
+#menu .menu225 .heroVisual225{align-self:center}
+@media(orientation:landscape) and (max-height:600px){#menu .menu225{align-items:start;align-content:start}#menu .menu225 .heroVisual225{align-self:center;gap:5px}.heroStage225{aspect-ratio:1.65;max-height:calc(100dvh - 122px)}#trackPreview226{max-height:49px;object-fit:contain}.controlPanel225{gap:4px}.trackcard225 .trackCopy225 small{display:none}.trackCopy225 p{display:none}.selectorOptions225 .driveMode198 small{line-height:1.15}.menuActions225 .saveRow{margin:0}.heroTop225{flex-wrap:nowrap}}
+@media(orientation:portrait){#menu .menu225{align-content:start;align-items:start}#menu .menu225 .heroVisual225{gap:4px}.heroStage225{max-height:115px;aspect-ratio:3}.controlPanel225{gap:6px}.trackcard225{padding:6px!important}.trackCopy225 small{display:none}.trackCopy225 h2{font-size:16px}.trackCopy225 p{font-size:10px}.field225,.selectorOptions225>label{padding:5px 6px}.selectorOptions225 .driveMode198{padding:5px 6px!important}#menu .menu225 select{min-height:34px;font-size:12px}.menuActions225,.selectorGrid225{gap:6px}#menu .menu225 .champRow225 button,#menu .menu225 .quickGrid225 button,#menu .menu225 .champRow225 select{min-height:34px}}
+
+/* V231: directional touchscreen analog, manual-drive only. */
+.manual-drive198 .steer [data-key="left"],.manual-drive198 .steer [data-key="right"]{display:none!important}
+#touchStick231{position:relative;display:block;flex:none;width:calc(clamp(88px,24dvh,150px) * var(--touch-size));height:calc(clamp(88px,24dvh,150px) * var(--touch-size));border-radius:50%;border:2px solid #c2ecf6bc;background:radial-gradient(circle,rgba(24,63,81,var(--touch-opacity)) 0 48%,rgba(9,31,47,var(--touch-opacity)) 49% 100%);box-shadow:0 3px 12px #0005,inset 0 0 0 4px #e3faff13;overflow:hidden;touch-action:none;opacity:1}
+#touchStick231 .stickCross231{position:absolute;inset:12%;border-radius:50%;border:1px dashed #b1e1ef55;background:linear-gradient(90deg,transparent 49.5%,#d4f5ff33 50%,transparent 50.5%),linear-gradient(transparent 49.5%,#d4f5ff33 50%,transparent 50.5%);pointer-events:none}
+#touchKnob231{position:absolute;left:50%;top:50%;width:43%;height:43%;transform:translate(-50%, -50%);border-radius:50%;background:radial-gradient(circle at 37% 29%,#d8f6ffba,#589ebdb0 40%,#1c4666d9 90%);border:1.5px solid #d0f6ffbd;box-shadow:0 3px 10px #0008;pointer-events:none}
+#touchStick231.stickActive231{border-color:#b8f5ff;box-shadow:0 0 12px #6ddcf963,inset 0 0 0 4px #e3faff22}
+
+/* V233: compact right-thumb triangle, responsive to short landscape screens. */
+.manual-drive198 .action {--action-d233:clamp(44px, min(15dvh, 13vw), 66px);gap:calc(7px * var(--touch-size));}
+.manual-drive198 .action button{width:calc(var(--action-d233) * var(--touch-size));height:calc(var(--action-d233) * var(--touch-size));font-size:clamp(18px,5dvh,27px);}
+.manual-drive198 .action #fireButton{width:calc((var(--action-d233) + 6px) * var(--touch-size));height:calc((var(--action-d233) + 6px) * var(--touch-size));}
+.manual-drive198 .action [data-key=mine]{border-color:#c4a0ffbb;color:#c4a0ff;}
+.manual-drive198 .action [data-key=boost]{border-color:#baf4ffaa;color:#baf4ff;}
+
+/* V242: two race entries and one unified settings entry. */
+#menu .menu225 .menuActions225{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#menu .menu225 .champRow225{display:block;min-width:0;grid-template-columns:1fr!important}
+#menu .menu225 .primary,#menu .menu225 #champStart{height:100%;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:8px!important;line-height:1.12;font-size:clamp(14px,1.65vw,23px);border-radius:11px;font-weight:800}
+#menu .menu225 .primary::before{display:none}
+#menu .menu225 #champStart{background:linear-gradient(135deg,#1e4057,#152839);border:1px solid #8cd6ec88;color:#d8f4ff;box-shadow:inset 0 1px #ffffff20,0 4px 12px #0004}
+#menu .menu225 .menuActions225 button small{font-size:clamp(10px,.9vw,12px);font-weight:600;opacity:.85}
+#menu .menu225 .saveRow,#menu .menu225 .quickGrid225{grid-column:1/-1}
+#menu .menu225 .quickGrid225{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#menu .menu225 #padMenu{display:none!important}
+#menu .menu225 #fullMenu{white-space:normal;line-height:1.1}
+#dialog.raceMenu224 #dialogButtons button{text-align:center;min-height:42px}
+@media(orientation:landscape) and (max-height:600px){#menu .menu225 .menuActions225{gap:5px}#menu .menu225 .primary,#menu .menu225 #champStart{min-height:42px;font-size:14px;padding:5px!important}#menu .menu225 .menuActions225 button small{font-size:10px}}
+#menu .menu225 #champStart{width:100%;min-width:0;margin:0;text-align:center}
+#menu .menu225 .champRow225{align-self:stretch;margin:0}
+
+/* V243: keep main menu utility buttons finger-sized even in compact landscape. */
+#menu .menu225 .quickGrid225 button{min-height:44px;line-height:1.15}
+#menu .menu225 .saveRow button{min-height:44px}
+#fullNotice{z-index:100}
+
+
+/* V244: bolder menu hero while preserving track selection on the home menu */
+#menu .menu225{background:
+  radial-gradient(circle at 18% 12%,#16458d30 0,#16458d00 24%),
+  radial-gradient(circle at 82% 18%,#8a40ff1f 0,#8a40ff00 22%),
+  linear-gradient(135deg,#07131ff7 0%,#0c1727f2 40%,#0f1c2ef4 100%);
+}
+#menu .menu225 .heroVisual225{gap:12px}
+#menu .menu225 .sub{color:#c9ecff;text-shadow:0 2px 10px #0008}
+.heroStage225{aspect-ratio:1.5;border:1px solid #69deff45;box-shadow:inset 0 0 0 1px #d2f8ff10,0 16px 44px #0008;overflow:hidden;background:linear-gradient(180deg,#06111b,#0f1a2b)}
+.heroStage225::before{display:block;content:'';position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(180deg,#0000,#04111d 78%);z-index:1}
+.heroStage225::after{display:block;content:'';position:absolute;inset:0;background:radial-gradient(circle at 72% 18%,#9e57ff22 0,#9e57ff00 24%),radial-gradient(circle at 28% 16%,#4ecfff28 0,#4ecfff00 28%);z-index:1;pointer-events:none}
+.heroArt225{object-fit:cover;object-position:center center;transform:scale(1.01)}
+.heroGlow225{display:block;position:absolute;inset:auto auto 8% 6%;width:38%;height:24%;background:radial-gradient(circle,#5ae2ff55 0,#5ae2ff00 70%);filter:blur(10px);z-index:1;pointer-events:none}
+.heroBadgeRow225{display:flex;position:absolute;left:16px;right:16px;bottom:14px;z-index:2;gap:8px;justify-content:flex-start;flex-wrap:wrap}
+.heroBadgeRow225 span{padding:9px 12px;border-radius:999px;background:linear-gradient(180deg,#091522d9,#0b1b2ad3);border:1px solid #66dcff40;color:#ecfaff;font-size:12px;font-weight:800;letter-spacing:.03em;box-shadow:0 8px 20px #0004,inset 0 1px 0 #ffffff12}
+.trackcard225{border-color:#74e4ff73!important;background:linear-gradient(180deg,#122942,#0f2034)!important;box-shadow:0 10px 24px #0004,inset 0 1px 0 #ebfaff15,0 0 0 1px #96eeff12}
+.trackcard225 .trackCopy225 h2{font-size:clamp(24px,2vw,34px);line-height:1.05;margin-bottom:4px;color:#f4fbff}
+.trackcard225 .trackCopy225 small{font-size:clamp(11px,0.88vw,13px);letter-spacing:.14em;color:#9fe3ff;font-weight:900}
+.trackcard225 .trackCopy225 p{font-size:clamp(13px,0.98vw,16px);color:#dceffd}
+#trackPreview226{border-radius:16px;border:1px solid #5ad7ff40;background:linear-gradient(180deg,#0b1623,#08131f);padding:4px;box-shadow:inset 0 1px 0 #ffffff0e}
+#menu .menu225 .menuActions225{gap:10px}
+#menu .menu225 .primary,#menu .menu225 #champStart{min-height:66px;border-radius:14px}
+#menu .menu225 .primary{background:linear-gradient(135deg,#ffdd8c,#ffb142 35%,#ff5b36 100%);box-shadow:0 10px 24px #4b190c77,inset 0 1px 0 #fff5d199}
+#menu .menu225 #champStart{background:linear-gradient(135deg,#1f4d68,#173145 55%,#112638 100%)}
+#menu .menu225 .quickGrid225 button{background:linear-gradient(180deg,#17324b,#11263a);border-color:#62dbff5a;box-shadow:0 8px 18px #0003,inset 0 1px 0 #ffffff12}
+#menu .menu225 .fine225{display:block;color:#9ecde4;font-size:12px;text-align:center;margin:0;padding-top:2px}
+@media(orientation:landscape) and (max-height:600px){
+  .heroStage225{aspect-ratio:1.7}
+  .heroBadgeRow225{left:10px;right:10px;bottom:8px;gap:5px}
+  .heroBadgeRow225 span{font-size:9px;padding:5px 8px}
+  .trackcard225 .trackCopy225 h2{font-size:15px}
+  #trackPreview226{padding:2px;border-radius:10px}
+  #menu .menu225 .primary,#menu .menu225 #champStart{min-height:42px;border-radius:10px}
+}
+@media(orientation:portrait){
+  .heroStage225{aspect-ratio:2.15;max-height:190px}
+  .heroArt225{object-position:center 44%}
+  .heroBadgeRow225{position:absolute;left:10px;right:10px;bottom:8px;gap:6px}
+  .heroBadgeRow225 span{font-size:10px;padding:6px 8px}
+}
+
+/* V245: keep the artwork fully framed and the track picker legible. */
+.heroStage225{aspect-ratio:1.65;background:#101c30}
+.heroArt225{object-fit:contain;object-position:center;transform:none}
+.heroStage225::before,.heroStage225::after,.heroGlow225{display:none}
+#menu .menu225 .fine225{display:none}
+@media(orientation:landscape) and (max-height:600px){
+ #menu .menu225 .heroVisual225{gap:5px}
+ .heroStage225{aspect-ratio:1.8;max-height:calc(100dvh - 120px)}
+ #menu .menu225 select{min-height:36px}
+ .trackcard225 .trackCopy225 h2{font-size:15px;overflow-wrap:anywhere}
+ #menu .menu225 .trackcard225 #theme{min-height:40px}
+ #menu .menu225 .primary,#menu .menu225 #champStart{min-height:44px}
+ .controlPanel225{gap:4px}
+ .menuActions225{gap:5px!important}
+}
+@media(orientation:portrait){.heroStage225{aspect-ratio:2.13;max-height:190px}#menu .menu225 .trackcard225 #theme{min-height:44px}}
+
+/* V246 — real, responsive menu based on the approved concept. */
+#menu .menu246{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto auto;gap:clamp(8px,1.1vw,16px);align-items:stretch;align-content:center;padding:clamp(12px,1.5vw,20px);border-color:#46bde575;background:radial-gradient(ellipse at 20% 10%,#14345d88,transparent 50%),linear-gradient(135deg,#071523,#0c1a2b);box-shadow:0 20px 65px #0007,inset 0 0 30px #3baaf509}
+#menu .menu246 .menuHeader246{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-width:0;gap:8px}
+.headerTools246{display:flex;align-items:center;gap:8px;flex:none}
+#menu .menu246 #lang28,#menu .menu246 #fullMenu{height:40px;min-height:40px;padding:6px 14px;border-radius:10px;background:linear-gradient(180deg,#16354c,#0a2236);border:1px solid #50bfe4aa;box-shadow:inset 0 1px #b6f4ff20;color:#eaf7ff;font-size:13px;font-weight:800;white-space:nowrap}
+#menu .menu246 #fullMenu{width:44px;min-width:44px;font-size:0;padding:0;display:grid;place-items:center}
+#menu .menu246 #fullMenu::before{content:'';width:18px;height:18px;background:linear-gradient(#eaf7ff,#eaf7ff) left top/7px 2px,linear-gradient(#eaf7ff,#eaf7ff) left top/2px 7px,linear-gradient(#eaf7ff,#eaf7ff) right top/7px 2px,linear-gradient(#eaf7ff,#eaf7ff) right top/2px 7px,linear-gradient(#eaf7ff,#eaf7ff) left bottom/7px 2px,linear-gradient(#eaf7ff,#eaf7ff) left bottom/2px 7px,linear-gradient(#eaf7ff,#eaf7ff) right bottom/7px 2px,linear-gradient(#eaf7ff,#eaf7ff) right bottom/2px 7px;background-repeat:no-repeat}
+#menu .menu246 #fullMenu.isFull246::before{transform:rotate(180deg) scale(.78)}
+#menu .menu246 .heroVisual225{align-self:stretch;display:flex;justify-content:center;gap:10px;min-width:0}
+#menu .menu246 h1.vwWordmark{font-size:clamp(36px,5.65vw,90px);line-height:.91;margin:0}
+#menu .menu246 .sub{font-size:clamp(10px,1.12vw,15px);letter-spacing:.16em;margin:0}
+#menu .menu246 .heroStage225{aspect-ratio:800/535;min-height:0;max-height:none;flex:none;border-radius:14px;padding:0;background:#09192a;box-shadow:0 10px 28px #0006}
+#menu .menu246 .heroArt225{object-fit:contain;object-position:center;transform:none}
+#menu .menu246 .controlPanel225{align-self:center;gap:9px;padding:12px;border-radius:16px;border-color:#4ac8ee95;background:linear-gradient(155deg,#0b2238f5,#091625f7)}
+#menu .menu246 .trackcard225{padding:10px!important;gap:10px}
+#menu .menu246 .trackCopy225 h2{font-size:clamp(19px,2vw,31px)}
+#menu .menu246 #trackPreview226{width:36%;max-height:none;border-color:#5ab9da99;border-radius:10px}
+#menu .menu246 .menuActions225{display:grid;grid-template-columns:minmax(0,1fr);gap:9px!important}
+#menu .menu246 .primary,#menu .menu246 #champStart{min-height:62px;height:auto;position:relative;overflow:hidden;font-size:clamp(19px,2.15vw,30px);border-radius:12px;padding:8px 32px!important;gap:2px;line-height:1.08}
+#menu .menu246 .primary{border:1px solid #ffe5a1;box-shadow:0 5px 18px #ff7c2240,inset 0 1px #fff6c2;background:linear-gradient(125deg,#ffd45b,#ffae34 50%,#f06c2d 100%)}
+#menu .menu246 .primary::before{display:block;content:'⚑';left:7%;font-size:1.35em;opacity:.85}
+#menu .menu246 .primary::after{content:'»';background:none;inset:auto 6% auto auto;top:50%;width:auto;transform:translateY(-50%);font-size:1.45em;color:#fff1ba;opacity:.85}
+#menu .menu246 #champStart{border-color:#5cdbff;background:linear-gradient(115deg,#15577b,#112b43 60%,#142e43);box-shadow:0 4px 14px #0b80b525,inset 0 1px #b6ebff23;font-size:clamp(18px,1.9vw,27px);text-transform:none}
+.champTitleWrap246{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.trophy246{font-size:1.05em;line-height:1}
+#menu .menu246 .menuActions225 button small{font-size:clamp(11px,1.05vw,14px);font-weight:600}
+#menu .menu246 .quickGrid225{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+#menu .menu246 .quickGrid225 button{min-height:44px;font-size:clamp(12px,1.1vw,15px);padding:6px 8px}
+#menu .menu246 #menuHelp::before{content:'▤';margin-right:6px}#menu .menu246 #touchMenu::before{content:'⚙';margin-right:6px}
+#menu .menu246 .selectorOptions225{margin:0;display:grid}
+@media(orientation:landscape) and (max-height:680px){
+ #menu .menu246{padding:8px;gap:5px;align-content:start;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #menu .menu246 #lang28,#menu .menu246 #fullMenu{height:36px;min-height:36px;font-size:11px;padding:4px 10px}#menu .menu246 #fullMenu{font-size:0;padding:0;width:40px;min-width:40px}
+ #menu .menu246 .heroVisual225{gap:5px;align-self:center}#menu .menu246 h1.vwWordmark{font-size:clamp(25px,5vw,53px)}#menu .menu246 .sub{font-size:9px;letter-spacing:.08em}
+ #menu .menu246 .heroStage225{max-height:calc(100dvh - 137px);aspect-ratio:800/535}
+ #menu .menu246 .controlPanel225{padding:6px;gap:4px}#menu .menu246 .trackcard225{padding:5px!important;gap:5px}#menu .menu246 .trackCopy225 h2{font-size:clamp(14px,2vw,20px);margin:0 0 2px}#menu .menu246 .trackCopy225 small,#menu .menu246 .trackCopy225 p{display:none}
+ #menu .menu246 #trackPreview226{max-height:50px;padding:2px}#menu .menu246 #theme{min-height:36px}#menu .menu246 select{min-height:32px;font-size:12px;padding:3px 5px}
+ #menu .menu246 .field225,#menu .menu246 .selectorOptions225>label{padding:3px 5px;gap:2px;font-size:9px}#menu .menu246 .selectorGrid225{gap:4px}#menu .menu246 #garagePreview{max-height:38px}
+ #menu .menu246 .menuActions225{gap:4px!important}#menu .menu246 .primary,#menu .menu246 #champStart{min-height:40px;font-size:15px;padding:4px 24px!important;border-radius:8px}#menu .menu246 .menuActions225 button small{font-size:10px}#menu .menu246 .quickGrid225{gap:4px}#menu .menu246 .quickGrid225 button{min-height:40px;font-size:11px;padding:3px}#menu .menu246 .saveRow button{min-height:36px}
+}
+@media(orientation:portrait){#menu .menu246{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:start;padding:10px;gap:8px;max-width:540px}#menu .menu246 h1.vwWordmark{font-size:clamp(28px,9vw,48px)}#menu .menu246 .heroStage225{aspect-ratio:800/535;max-height:210px}#menu .menu246 .heroVisual225{gap:4px}#menu .menu246 .controlPanel225{padding:8px;gap:6px}#menu .menu246 .trackcard225{padding:7px!important}#menu .menu246 .trackCopy225 h2{font-size:18px}#menu .menu246 .primary,#menu .menu246 #champStart{min-height:48px;font-size:19px}#menu .menu246 .menuActions225{gap:6px!important}}
+/* Fit the complete menu into short phone landscape viewports without losing the stacked actions. */
+@media(orientation:landscape) and (max-height:440px){
+ #menu .menu246{padding:6px;gap:4px}
+ #menu .menu246 #lang28,#menu .menu246 #fullMenu{height:32px;min-height:32px}
+ #menu .menu246 .controlPanel225{padding:4px;gap:3px}
+ #menu .menu246 .trackcard225{padding:4px!important;gap:4px}
+ #menu .menu246 .trackCopy225 h2{font-size:14px;line-height:1.04;margin:0 0 1px}
+ #menu .menu246 #theme{min-height:35px;height:35px}
+ #menu .menu246 .field225,#menu .menu246 .selectorOptions225>label{padding:2px 4px;gap:1px;line-height:1.1}
+ #menu .menu246 select{min-height:30px;height:30px;padding:2px 4px;font-size:12px}
+ #menu .menu246 #garagePreview{max-height:33px}
+ #menu .menu246 .selectorGrid225{gap:3px}
+ #menu .menu246 .menuActions225{gap:3px!important}
+ #menu .menu246 .primary,#menu .menu246 #champStart{min-height:40px;font-size:15px;padding:3px 22px!important}
+ #menu .menu246 .quickGrid225 button{min-height:40px}
+ #menu .menu246 .heroStage225{max-height:calc(100dvh - 152px)}
+}
+@media(orientation:landscape) and (max-height:375px){
+ #menu .menu246{padding:5px;gap:3px}
+ #menu .menu246 .trackcard225 #theme{min-height:34px;height:34px}
+ #menu .menu246 .trackcard225{padding:3px!important}
+ #menu .menu246 .primary,#menu .menu246 #champStart{min-height:38px}
+ #menu .menu246 .quickGrid225 button{min-height:38px}
+ #menu .menu246 .controlPanel225{gap:3px;padding:3px}
+}
+
+
+/* V248: native lists use a light color scheme and explicit contrasting option text.
+   The closed select keeps the original dark menu styling. Also cover dynamic settings selects. */
+#arena select { color-scheme:light; }
+#arena select option, #arena select optgroup {
+  background-color:#edf4fb !important;
+  color:#0c1b2a !important;
+  text-shadow:none !important;
+}
+#arena select option:checked { background-color:#cfe4ff; color:#081422 !important; }
+/* When the saved championship row makes the panel taller than the viewport,
+   never center overflowing content above the scroll origin. */
+#menu .menu246 { align-content:safe center; scrollbar-color:#49657a #0b1725; scrollbar-width:thin; }
+@media (orientation:landscape) and (max-height:760px){ #menu .menu246 { align-content:start; } }
+/* Compact desktop windows with browser toolbars or an extra championship row. */
+@media (orientation:landscape) and (min-height:681px) and (max-height:850px){
+ #menu .menu246{padding:12px;gap:9px;align-content:start}
+ #menu .menu246 .heroVisual225{gap:7px}
+ #menu .menu246 h1.vwWordmark{font-size:clamp(36px,4.95vw,73px)}
+ #menu .menu246 .heroStage225{max-height:calc(100dvh - 262px)}
+ #menu .menu246 .controlPanel225{padding:9px;gap:6px}
+ #menu .menu246 .trackcard225{padding:7px!important}
+ #menu .menu246 .selectorGrid225{gap:6px}
+ #menu .menu246 .field225,#menu .menu246 .selectorOptions225>label{padding:6px 8px}
+ #menu .menu246 .menuActions225{gap:6px!important}
+ #menu .menu246 .primary,#menu .menu246 #champStart{min-height:54px;padding:6px 28px!important}
+}
+
+/* V250 — compact illustrated help, scrollable content and persistent actions. */
+#dialog.help250{padding:8px;align-items:center;justify-content:center;backdrop-filter:none;background:#06101bd9}
+#dialog.help250 .modal{width:min(820px,100%);max-width:none;max-height:100%;display:flex;flex-direction:column;overflow:hidden;min-height:0;padding:clamp(10px,1.5vw,20px);gap:8px;background:linear-gradient(145deg,#142b40,#0a1828);border:1px solid #58c8ef70;border-radius:16px;touch-action:pan-y}
+#dialog.help250 h2{margin:0;color:#e7f7ff;font-size:clamp(18px,2.2vw,28px);font-weight:850;flex:none}
+#dialog.help250 #dialogBody{overflow:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#49657a #0b1725;padding-right:3px}
+.guide250{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.guideCard250{min-width:0;background:#0a1b2c;border:1px solid #39566e;border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.guideCard250 h3{font-size:14px;margin:0 0 2px;color:#9de3ff;letter-spacing:.035em}
+.guideRow250{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+.guideRow250>div{min-width:0;display:flex;flex-direction:column;gap:2px}
+.guideRow250 b{font-size:13px;color:#f4f8fc;line-height:1.25}
+.guideRow250 div span{font-size:12px;color:#d0e2ed;line-height:1.35;overflow-wrap:anywhere}
+.guideIcon250,.guidePickup250{width:34px;height:34px;display:grid;place-items:center;object-fit:contain;flex:none}
+.guideIcon250{font-size:22px;line-height:1;border-radius:9px;background:#1b3448;border:1px solid #55738a;color:#e3f5ff}
+.guideIcon250.gold250{color:#f4d36b}.guideIcon250.violet250{color:#c4a0ff}.guideIcon250.cyan250{color:#62d8fc}.guideIcon250.green250{color:#63e5a1}
+#dialog.help250 .guideTip250{font-size:12px;color:#d9e8f0;line-height:1.4;margin:8px 0 0;padding:7px 9px;background:#192f40;border-radius:8px}
+#dialog.help250 #dialogButtons{margin:0;flex:none;display:flex;gap:8px}
+#dialog.help250 #dialogButtons button{min-height:44px;border:1px solid #73c6e16e;background:#1b3b52;color:#f2faff;font-size:14px;padding:8px;border-radius:9px}
+#dialog.help250 #dialogButtons button:last-child{background:#f2b657;color:#17212b;border-color:#ffdc8d}
+@media(max-width:500px) and (orientation:portrait){.guide250{grid-template-columns:1fr}}
+@media(orientation:landscape) and (max-height:450px){#dialog.help250 .modal{padding:8px;gap:5px}.guide250{gap:5px}.guideCard250{padding:6px;gap:4px}.guideCard250 h3{font-size:12px}.guideRow250{grid-template-columns:26px minmax(0,1fr);gap:5px}.guideIcon250,.guidePickup250{width:26px;height:26px;font-size:18px}.guideRow250 b{font-size:11px}.guideRow250 div span{font-size:11px;line-height:1.25}#dialog.help250 .guideTip250{font-size:11px;margin-top:5px}#dialog.help250 #dialogButtons button{min-height:44px;font-size:12px}}
+/* V253: show the real map thumbnail, with legible short gamepad help. */
+#menu .menu246 #trackPreview226{object-fit:contain;aspect-ratio:15/7;padding:2px;background:#091727}
+.padQuick253{margin:5px 0;line-height:1.4;color:#d8e9f1}
+
+/* V255: native select popup follows the same dark navy palette as the closed field. */
+#arena select{color-scheme:dark;color:#eef7ff;background-color:#10283e;}
+#arena select option,#arena select optgroup{background-color:#10283e!important;color:#eef7ff!important;text-shadow:none!important;}
+#arena select option:checked{background-color:#245477!important;color:#ffffff!important;}
+
+/* V263 word gates (LIT Education learning prototype) */
+#litBanner263{position:fixed;top:max(64px,calc(env(safe-area-inset-top) + 56px));left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:8px;padding:9px 20px 9px 14px;border-radius:999px;border:3px solid #ffcf4a;background:#fffdf6;color:#1b2433;font:700 22px/1.1 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;box-shadow:0 6px 22px #0007;cursor:pointer;animation:lit263pop .35s ease-out}
+#litBanner263[hidden]{display:none}
+#litBanner263 .spk{font-size:20px}#litBanner263 .ask{font-weight:600;color:#5a6577;font-size:17px}#litBanner263 b{color:#d9480f;font-size:26px}#litBanner263 i{font-style:normal;color:#2b6cb0;font-size:18px}
+@keyframes lit263pop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.lit263-summary{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff8e1;color:#1b2433;border:2px solid #ffcf4a}
+.lit263-summary h3{margin:0 0 6px;font-size:17px}.lit263-summary p{margin:4px 0}.lit263-summary .miss span{display:inline-block;margin:3px 6px 0 0;padding:2px 8px;border-radius:8px;background:#fff;border:1px solid #f0c040}
+#dialogBody .lit263-summary,#dialogBody .lit263-summary h3,#dialogBody .lit263-summary p,#dialogBody .lit263-summary span,#dialogBody .lit263-summary b{color:#1b2433;opacity:1}
+#dialogBody .lit263-summary b{color:#d9480f}

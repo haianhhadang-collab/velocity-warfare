@@ -1,0 +1,1 @@
+V249: only menu.ogg is included. The original V31 menu instrumental was rendered using FluidSynth and TimGM6mb.sf2 (see SOUNDFONT_CREDITS.txt and GPL-2.txt). Reuse of underlying samples is subject to their licenses. All race, ready and victory music files have been removed. Game effects are generated separately.
