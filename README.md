@@ -1,9 +1,14 @@
-# Velocity Warfare V265 – Auto aim and special weapons
+# Velocity Warfare V266 – Auto aim and special weapons
 
 Top-down combat racing (HTML5 canvas, PWA, no build step). Part of the LIT Education learning-game set.
 
 
-## What is new in V265
+
+## What is new in V266
+- **Rivals use specials too.** Every so often one enemy gets a special weapon (a red badge with the weapon icon floats over it) and fires it along with its normal shots. Their specials hit softer than yours; ice only slows you for about a second and fire burns for about two seconds.
+- Easy / Normal / Hard changes how often rivals get a special (about every 24 / 16 / 11 s).
+
+## V265
 - **Auto aim** (menu: Auto aim On/Off, on by default). While you fire, bullets bend toward the nearest rival in front of the car. The lock holds while you keep firing; stop firing for about half a second and the next burst locks onto the nearest rival again. If the target is destroyed or falls out of reach, the aim moves to the next rival. A red frame marks the target.
 - **Special weapons.** Weapon crates appear on the road (and a correct word answer gives one too). Drive over a crate to pick it up. Specials fire together with the normal gun, use no ammo, and last for a few shots:
   - 🚀 Homing missile: follows the nearest enemy and explodes.

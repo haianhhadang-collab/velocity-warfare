@@ -1,4 +1,4 @@
-// V265: Auto aim + special weapons ("Arsenal") for Velocity Warfare.
+// V265/V266: Auto aim + special weapons ("Arsenal") for Velocity Warfare. V266: rival AI cars use specials too.
 // - Auto aim: while the player fires, bullets bend toward the nearest rival in front of the car.
 //   The lock holds while fire is held; it is released after ~0.45 s without firing (or when the
 //   target is destroyed / out of reach), and the next burst locks onto the nearest rival again.
@@ -28,6 +28,7 @@
   const name = t => W[t].icon + ' ' + L(W[t].vi, W[t].en);
 
   const A = {
+    ai: true,
     on: false, aim: true, lastT: null,
     target: null, idle: 9, firing: false,
     inv: {}, cur: null, cool: 0,
@@ -88,6 +89,43 @@
     A.cool = w.cool; hudChip(true);
   }
 
+  // ---------- AI rivals with specials ----------
+  // Every few seconds one rival is handed a special (shown as a red badge over the car); it fires it
+  // together with one of its own gun shots, at whatever it is aiming at (the player or another rival).
+  const aiGap = () => ({ easy: 24, normal: 16, hard: 11 })[typeof diff === 'string' ? diff : 'normal'] || 16;
+  const alive = o => o && !o.finished && !(o.dead > 0);
+  function aiPick(c) {
+    let best = null, bd = Infinity;
+    for (const o of cars) {
+      if (o === c || !alive(o)) continue;
+      const f = frontInfo(c, o); if (f.d > 700 || f.d < 30 || f.da > 1.0) continue;
+      if (f.d < bd) { bd = f.d; best = o; }
+    }
+    return best;
+  }
+  function aiLaunch(c) {
+    const it = c.sp265inv, type = it.type, w = W[type], tgt = aiPick(c);
+    const offs = type === 'seeker' ? [-.14, 0, .14] : [0];
+    for (const off of offs) {
+      const a = c.a + off, x = c.x + Math.cos(c.a) * CAR_MUZZLE41, y = c.y + Math.sin(c.a) * CAR_MUZZLE41, sp = w.speed + Math.max(0, c.v || 0);
+      shots.push({ x, y, px: x, py: y, originX78: x, originY78: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, owner: c, life: w.life,
+        z104: 168, vz104: 0, sp265: type, tgt265: tgt, age265: 0, ai266: true });
+    }
+    try { particles(x0(c), y0(c), w.color, 6, 80); } catch (_) {}
+    try { cue311(type === 'missile' || type === 'cluster' ? 'mine' : 'shot', c.x, c.y, false, .7); } catch (_) {}
+    it.n--; if (it.n <= 0) c.sp265inv = null;
+    c.spNext266 = elapsed + 2.4;
+  }
+  const x0 = c => c.x + Math.cos(c.a) * CAR_MUZZLE41, y0 = c => c.y + Math.sin(c.a) * CAR_MUZZLE41;
+  function aiArm(dt) {
+    A.aiClock = (A.aiClock ?? 10) - dt; if (A.aiClock > 0) return;
+    A.aiClock = aiGap() * rnd(.8, 1.2);
+    const pool = cars.filter(o => o !== player && alive(o) && !o.sp265inv);
+    const c = pool[Math.floor(Math.random() * pool.length)];
+    if (!c) { A.aiClock = 3; return; }
+    c.sp265inv = { type: ORDER[Math.floor(Math.random() * ORDER.length)], n: 2 };
+  }
+
   // ---------- specials: flight + impact ----------
   function steer(q, dt) {
     const w = W[q.sp265]; q.age265 += dt;
@@ -109,7 +147,8 @@
     for (const o of cars) {
       if (o === owner || o.finished || o.dead > 0) continue;
       const d = Math.hypot(o.x - x, o.y - y); if (d > r) continue;
-      try { damage(o, Math.max(2, Math.round(amount * (1 - .6 * d / r))), owner, kind, Math.atan2(o.y - y, o.x - x)); } catch (_) {}
+      const k = o === player && owner !== player ? .6 : 1; // rivals' specials hit the player softer
+      try { damage(o, Math.max(2, Math.round(amount * k * (1 - .6 * d / r))), owner, kind, Math.atan2(o.y - y, o.x - x)); } catch (_) {}
     }
   }
   function impact(q, hitCar) {
@@ -124,20 +163,20 @@
         try { particles(x, y, '#ffd84a', 10, 140); } catch (_) {}
         break;
       case 'flame':
-        if (hitCar) ignite(hitCar, 3.2);
+        if (hitCar) ignite(hitCar, 3.2, own);
         A.patches.push({ x, y, r: 48, life: 2.6, max: 2.6, owner: own });
         try { particles(x, y, '#ff6a2a', 12, 120); } catch (_) {}
         break;
       case 'ice':
         if (hitCar) chill(hitCar, 2.8);
-        for (const o of cars) if (o !== own && o !== hitCar && isRival(o) && Math.hypot(o.x - x, o.y - y) < 75) chill(o, 1.6);
+        for (const o of cars) if (o !== own && o !== hitCar && alive(o) && Math.hypot(o.x - x, o.y - y) < 75) chill(o, 1.6);
         A.frost.push({ x, y, life: .7, max: .7 });
         try { particles(x, y, '#bfefff', 14, 120); } catch (_) {}
         break;
     }
   }
-  function ignite(c, s) { if (c && c !== player) { c.burn265 = Math.max(c.burn265 || 0, s); c.burnAcc265 = c.burnAcc265 || 0; } }
-  function chill(c, s) { if (c && c !== player) c.freeze265 = Math.max(c.freeze265 || 0, s); }
+  function ignite(c, s, by) { if (c && c !== by) { c.burn265 = Math.max(c.burn265 || 0, c === player ? Math.min(s, 2) : s); c.burnAcc265 = c.burnAcc265 || 0; c.burnBy266 = by; } }
+  function chill(c, s) { if (c) c.freeze265 = Math.max(c.freeze265 || 0, c === player ? Math.min(s, 1.4) : s); }
 
   // ---------- per-frame tick (inside the fixed-step update) ----------
   function tick() {
@@ -156,13 +195,14 @@
       if (c.dead > 0 || c.finished) { c.burn265 = 0; c.freeze265 = 0; continue; }
       if (c.burn265 > 0) {
         c.burn265 -= dt; c.burnAcc265 = (c.burnAcc265 || 0) + dt * 6;
-        if (c.burnAcc265 >= 2) { c.burnAcc265 -= 2; try { damage(c, 2, player, 'fire', 0); } catch (_) {} }
+        if (c.burnAcc265 >= 2) { c.burnAcc265 -= 2; try { damage(c, 2, c.burnBy266 || player, 'fire', 0); } catch (_) {} }
       }
-      if (c.freeze265 > 0) { c.freeze265 -= dt; c.v = Math.min(c.v, 70); c.boosting = false; }
+      if (c.freeze265 > 0) { c.freeze265 -= dt; c.v = Math.min(c.v, c === player ? 95 : 70); c.boosting = false; }
     }
+    if (A.on && A.ai && state === 'race' && count <= 0) aiArm(dt);
     for (const p of A.patches) {
       p.life -= dt;
-      for (const o of cars) if (o !== p.owner && isRival(o) && Math.hypot(o.x - p.x, o.y - p.y) < p.r + 14) ignite(o, 1.4);
+      for (const o of cars) if (o !== p.owner && alive(o) && Math.hypot(o.x - p.x, o.y - p.y) < p.r + 14) ignite(o, 1.4, p.owner);
     }
     A.patches = A.patches.filter(p => p.life > 0);
     for (const b of A.bomblets) {
@@ -302,6 +342,13 @@
         for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.beginPath(); g.moveTo(c.x + Math.cos(a) * 12, c.y + Math.sin(a) * 12); g.lineTo(c.x + Math.cos(a) * 30, c.y + Math.sin(a) * 30); g.stroke(); }
       }
     }
+    for (const c of cars) if (c.sp265inv && alive(c)) {
+      const w = W[c.sp265inv.type], bob = Math.sin(t * .008 + (c.id || 0)) * 2;
+      g.save(); g.translate(c.x, c.y - 44 + bob);
+      g.fillStyle = 'rgba(120,20,20,.88)'; g.beginPath(); g.arc(0, 0, 14, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#ff6a50'; g.lineWidth = 2; g.stroke();
+      g.font = '16px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(w.icon, 0, 1);
+      g.restore();
+    }
     const o = A.target;
     if (A.on && A.aim && o && isRival(o)) {
       const r = 34 + Math.sin(t * .012) * 3, spin = t * .003;
@@ -329,7 +376,11 @@
   // ---------- hooks ----------
   const origFire = fire;
   window.fire = function (c) {
-    if (c !== player || demo || !A.on) return origFire.apply(this, arguments);
+    if (c !== player || demo || !A.on) {
+      const before = shots.length, r = origFire.apply(this, arguments);
+      try { if (A.on && A.ai && c && c !== player && c.sp265inv && shots.length > before && elapsed >= (c.spNext266 || 0)) aiLaunch(c); } catch (e) { console.error('[V266 ai special]', e); }
+      return r;
+    }
     A.firing = true; A.idle = 0;
     if (A.aim) ensureTarget();
     if (A.cur && A.inv[A.cur] > 0 && A.cool <= 0 && !(c.dead > 0) && !c.finished && !(typeof weaponLocked178 === 'function' && weaponLocked178(c))) launch(c, A.cur);
@@ -376,7 +427,8 @@
     A.on = !isDemo && !preview && !two;
     A.inv = {}; A.cur = null; A.cool = 0; A.crate = null; A.crateCool = 6; A.target = null; A.idle = 9; A.lastT = null;
     A.patches = []; A.frost = []; A.bomblets = []; A.trails = [];
-    try { for (const c of cars) { c.burn265 = 0; c.freeze265 = 0; } } catch (_) {}
+    A.aiClock = 10;
+    try { for (const c of cars) { c.burn265 = 0; c.freeze265 = 0; c.sp265inv = null; c.spNext266 = 0; } } catch (_) {}
     menu(); hudChip(true);
     return r;
   };
