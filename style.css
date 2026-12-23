@@ -572,3 +572,12 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 .arsenal265 small{font-size:10px;letter-spacing:.06em;color:#ffd58a;white-space:nowrap}
 .arsenal265 b{font-size:20px}
 .arsenal265.flash265{box-shadow:0 0 0 3px rgba(255,200,80,.75),0 0 18px rgba(255,170,60,.7)}
+
+/* V267 landscape card */
+#rotate192{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(8,16,22,.92);color:#fff;text-align:center;font:600 18px system-ui,sans-serif}
+#rotate192[hidden]{display:none}
+#rotate192 .phone192{font-size:64px;animation:turn192 1.6s ease-in-out infinite}
+#rotate192 .row192{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#rotate192 button{min-width:140px;min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #8fc7d8;background:#16384a;color:#fff;font:inherit;font-size:16px;touch-action:manipulation}
+#rotate192 .turn192{background:#e0902c;border-color:#ffd18a;color:#1a1206}
+@keyframes turn192{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}

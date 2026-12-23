@@ -1,10 +1,14 @@
-# Velocity Warfare V266 – Auto aim and special weapons
+# Velocity Warfare V267 – Auto aim and special weapons
 
 Top-down combat racing (HTML5 canvas, PWA, no build step). Part of the LIT Education learning-game set.
 
 
 
-## What is new in V266
+
+## What is new in V267
+- **Landscape on phones.** Starting a race on a phone asks for fullscreen and turns the screen sideways (Android Chrome, installed app). Where the browser cannot turn the screen (iPhone Safari), a "Turn your phone sideways" card pauses the race while the phone is upright; it closes by itself when the phone is turned, or with "Keep portrait".
+
+## V266
 - **Rivals use specials too.** Every so often one enemy gets a special weapon (a red badge with the weapon icon floats over it) and fires it along with its normal shots. Their specials hit softer than yours; ice only slows you for about a second and fire burns for about two seconds.
 - Easy / Normal / Hard changes how often rivals get a special (about every 24 / 16 / 11 s).
 
