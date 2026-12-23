@@ -66,7 +66,8 @@
       const gain = Math.min(30, 100 - (player.nitro || 0));
       player.nitro = Math.min(100, (player.nitro || 0) + 30);
       player.inv = Math.max(player.inv || 0, 2);
-      notify('✓ ' + meaning + ' · ' + L('khiên 2 giây', '2 s shield') + (gain >= 1 ? ' · +' + Math.round(gain) + ' nitro' : ''));
+      let wpn = ''; try { wpn = window.Arsenal265?.reward?.() || ''; } catch (_) {}
+      notify('✓ ' + meaning + ' · ' + L('khiên 2 giây', '2 s shield') + (gain >= 1 ? ' · +' + Math.round(gain) + ' nitro' : '') + (wpn ? ' · ' + wpn : ''));
       try { feedback132('pickupBoost'); } catch (_) {}
       try { window.gamepadRumble?.(80, .2, .5); } catch (_) {}
     } else {

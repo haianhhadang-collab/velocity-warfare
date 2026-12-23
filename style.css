@@ -566,3 +566,9 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 .lit263-summary h3{margin:0 0 6px;font-size:17px}.lit263-summary p{margin:4px 0}.lit263-summary .miss span{display:inline-block;margin:3px 6px 0 0;padding:2px 8px;border-radius:8px;background:#fff;border:1px solid #f0c040}
 #dialogBody .lit263-summary,#dialogBody .lit263-summary h3,#dialogBody .lit263-summary p,#dialogBody .lit263-summary span,#dialogBody .lit263-summary b{color:#1b2433;opacity:1}
 #dialogBody .lit263-summary b{color:#d9480f}
+
+/* V265 arsenal */
+.arsenal265{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;padding:4px 10px;border-radius:12px;border:1px solid rgba(255,190,90,.55);background:rgba(16,22,32,.78);color:#fff;font:inherit;cursor:pointer;pointer-events:auto;line-height:1.1}
+.arsenal265 small{font-size:10px;letter-spacing:.06em;color:#ffd58a;white-space:nowrap}
+.arsenal265 b{font-size:20px}
+.arsenal265.flash265{box-shadow:0 0 0 3px rgba(255,200,80,.75),0 0 18px rgba(255,170,60,.7)}
